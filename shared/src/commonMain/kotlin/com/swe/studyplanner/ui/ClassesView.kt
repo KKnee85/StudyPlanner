@@ -44,7 +44,7 @@ import com.swe.studyplanner.model.PlannerData
 import com.swe.studyplanner.theme.Gruvbox
 
 @Composable
-fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) -> Unit, onAddCourse: (String, String, String) -> Unit) {
+fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) -> Unit, onAddCourse: (String, String, String, String) -> Unit) {
     var showAddDialog by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(horizontal = if (compact) 16.dp else 28.dp)) {
         Row(
@@ -85,8 +85,8 @@ fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) 
    if (showAddDialog) {
     ClassEntry(
         onDismiss = { showAddDialog = false },
-        onAdd = { name, code, times ->
-            onAddCourse(name, code, times)
+        onAdd = { name, code, instructor, times ->
+        onAddCourse(name, code, instructor, times)
             showAddDialog = false
             }
         )
@@ -155,10 +155,11 @@ private fun CourseCard(course: Course, planner: PlannerData, onClick: (Course) -
 @Composable
 private fun ClassEntry(
     onDismiss: () -> Unit,
-    onAdd: (String, String, String) -> Unit
+    onAdd: (String, String, String, String) -> Unit
     ) {
     var name by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
+    var instructor by remember { mutableStateOf("") }
     var times by remember { mutableStateOf("") }
 
     AlertDialog(
@@ -185,6 +186,14 @@ private fun ClassEntry(
                     label = { Text("Course Code") },
                     singleLine = true
                 )
+                
+                OutlinedTextField(
+                    value = instructor,
+                    onValueChange = { instructor = it },
+                    label = { Text("Instructor Name") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
                 OutlinedTextField(
                     value = times,
@@ -199,11 +208,12 @@ private fun ClassEntry(
         confirmButton = {
             Button(
                 onClick = {
-                    onAdd(name, code, times)
+                    onAdd(name, code, instructor, times)
                 },
                 enabled = name.isNotBlank() &&
-                          code.isNotBlank() &&
-                          times.isNotBlank()
+                        code.isNotBlank() &&
+                        instructor.isNotBlank() &&
+                        times.isNotBlank()
             ) {
                 Text("Add Class")
             }

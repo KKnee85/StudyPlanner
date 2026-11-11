@@ -144,10 +144,10 @@ fun App() {
                                                 ClassesView(planner = planner,
                                                     compact = compact,
                                                     onCourseClick = { course ->
-                                                        // Handle clicking a course
+                                                        openCourse = course
                                                     },
-                                                    onAddCourse = { name, code, times ->
-                                                        planner.addCourse(name, code, times)
+                                                    onAddCourse = { name, code, instructor, times ->
+                                                        planner.addCourse(name, code, instructor, times)
                                                     }
                                                 )
                                             } else {

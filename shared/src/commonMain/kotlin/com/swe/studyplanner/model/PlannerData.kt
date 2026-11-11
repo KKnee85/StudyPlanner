@@ -105,13 +105,14 @@ class PlannerData {
     fun addCourse(
         name: String,
         code: String,
+        instructor: String,
         schedule: String,
     ) {
         courses = courses + Course(
             id = (courses.maxOfOrNull { it.id } ?: 0) + 1,
             name = name,
             code = code,
-            instructor = "TBD",
+            instructor = instructor,
             schedule = schedule,
             color = Gruvbox.Blue,
         )

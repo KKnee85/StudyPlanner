@@ -1,0 +1,242 @@
+Initialized native services in: C:\Users\hazey\.gradle\native
+Initialized jansi services in: C:\Users\hazey\.gradle\native
+Found daemon DaemonInfo{pid=24352, address=[97a44b24-ef48-4113-9e59-a0f3b07809a2 port:63839, addresses:[/127.0.0.1]], state=Idle, lastBusy=1794420102166, context=DefaultDaemonContext[uid=a5644056-60a5-400d-82f0-d0938bcdb2d6,javaHome=C:\Users\hazey\.vscode\extensions\redhat.java-1.56.0-win32-x64\jre\21.0.12.1-win32-x86_64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=24352,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx3g,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Java\jdk-25 (no JDK specified, using current Java home), daemonOpts=[-Xmx3g, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=a5644056-60a5-400d-82f0-d0938bcdb2d6,javaHome=C:\Users\hazey\.vscode\extensions\redhat.java-1.56.0-win32-x64\jre\21.0.12.1-win32-x86_64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=24352,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx3g,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+
+  Looking for a different daemon...
+Found daemon DaemonInfo{pid=11176, address=[a304c31b-6887-4982-9f7d-cff08f298084 port:63845, addresses:[/127.0.0.1]], state=Idle, lastBusy=1794426661861, context=DefaultDaemonContext[uid=60ea49b9-55bb-496e-b620-1adb4d376bf7,javaHome=C:\Program Files\Eclipse Adoptium\jdk-25.0.0.36-hotspot,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=11176,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx3g,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Java\jdk-25 (no JDK specified, using current Java home), daemonOpts=[-Xmx3g, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=60ea49b9-55bb-496e-b620-1adb4d376bf7,javaHome=C:\Program Files\Eclipse Adoptium\jdk-25.0.0.36-hotspot,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=11176,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx3g,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+
+  Looking for a different daemon...
+Found daemon DaemonInfo{pid=24768, address=[29a0132b-d4ab-41f1-ad0b-6f95806331f2 port:55233, addresses:[/127.0.0.1]], state=Idle, lastBusy=1794417966909, context=DefaultDaemonContext[uid=449d8d75-2a58-497c-a468-b94f0a4560a4,javaHome=C:\Program Files\Java\jdk-25,javaVersion=25,javaVendor=Oracle Corporation,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=24768,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]} however its context does not match the desired criteria.
+At least one daemon option is different.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Java\jdk-25 (no JDK specified, using current Java home), daemonOpts=[-Xmx3g, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=449d8d75-2a58-497c-a468-b94f0a4560a4,javaHome=C:\Program Files\Java\jdk-25,javaVersion=25,javaVendor=Oracle Corporation,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=24768,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+
+  Looking for a different daemon...
+Found daemon DaemonInfo{pid=1924, address=[e17691b9-c1b7-4f7b-b145-2e229910f97c port:52794, addresses:[/127.0.0.1]], state=Idle, lastBusy=1794420456613, context=DefaultDaemonContext[uid=8bcf9c92-6505-4bb4-87d0-55cdd473b8c5,javaHome=C:\Program Files\Java\jdk-25,javaVersion=25,javaVendor=Oracle Corporation,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=1924,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx3g,-Dfile.encoding=UTF-8,-Duser.country,-Duser.language=en,-Duser.variant]} however its context does not match the desired criteria.
+At least one daemon option is different.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Java\jdk-25 (no JDK specified, using current Java home), daemonOpts=[-Xmx3g, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=8bcf9c92-6505-4bb4-87d0-55cdd473b8c5,javaHome=C:\Program Files\Java\jdk-25,javaVersion=25,javaVendor=Oracle Corporation,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=1924,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx3g,-Dfile.encoding=UTF-8,-Duser.country,-Duser.language=en,-Duser.variant]
+
+  Looking for a different daemon...
+Found daemon DaemonInfo{pid=4508, address=[08f8d6af-99f4-4c28-abc8-a09ed4911e26 port:50829, addresses:[/127.0.0.1]], state=Idle, lastBusy=1794428423567, context=DefaultDaemonContext[uid=9c889998-4987-4b37-9932-cc6d1ae599d1,javaHome=C:\Users\hazey\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=4508,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx3g,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Java\jdk-25 (no JDK specified, using current Java home), daemonOpts=[-Xmx3g, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=9c889998-4987-4b37-9932-cc6d1ae599d1,javaHome=C:\Users\hazey\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\hazey\.gradle\daemon,pid=4508,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx3g,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+
+  Looking for a different daemon...
+The client will now receive all logging from the daemon (pid: 24852). The daemon log file: C:\Users\hazey\.gradle\daemon\9.1.0\daemon-24852.out.log
+Starting 28th build in daemon [uptime: 3 hrs 1 mins 53.041 secs, performance: 100%, GC rate: 0.00/s, heap usage: 1% of 3 GiB]
+Using 8 worker leases.
+Now considering [D:\StudyPlanner] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Settings evaluated using settings file 'D:\StudyPlanner\settings.gradle.kts'.
+Using local directory build cache for the root build (location = C:\Users\hazey\.gradle\caches\build-cache-1, remove unused entries = after 7 days).
+Projects loaded. Root project using build file 'D:\StudyPlanner\build.gradle.kts'.
+Included projects: [root project 'StudyPlanner', project ':desktopApp', project ':shared']
+
+> Configure project :
+Evaluating root project 'StudyPlanner' using build file 'D:\StudyPlanner\build.gradle.kts'.
+Resolved plugin [id: 'org.jetbrains.kotlin.multiplatform', version: '2.4.20', apply: false]
+Resolved plugin [id: 'org.jetbrains.kotlin.jvm', version: '2.4.20', apply: false]
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.20', apply: false]
+Resolved plugin [id: 'org.jetbrains.compose', version: '1.12.1', apply: false]
+
+> Configure project :desktopApp
+Evaluating project ':desktopApp' using build file 'D:\StudyPlanner\desktopApp\build.gradle.kts'.
+Resolved plugin [id: 'org.jetbrains.kotlin.jvm']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose']
+Resolved plugin [id: 'org.jetbrains.compose']
+Build e1e79a70-0493-4b6d-86e9-fc5bf1002f00 is started
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Configure java-only compose resources
+Configure compose resources generation
+Configure Res object generation for main
+Configure resource accessors generation for main
+Configure resource accessors generation for test
+Configure actual resource collectors generation for main
+Configure main resources for '' target
+Configure test resources for '' target
+Check that new 'org.jetbrains.kotlin.plugin.compose' was applied
+Configure resource accessors generation for dev
+kotlin scripting plugin: created the scripting discovery configuration: devKotlinScriptDef
+Configure dev resources for '' target
+
+> Configure project :shared
+Evaluating project ':shared' using build file 'D:\StudyPlanner\shared\build.gradle.kts'.
+Resolved plugin [id: 'org.jetbrains.kotlin.multiplatform']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose']
+Resolved plugin [id: 'org.jetbrains.compose']
+Using Kotlin Gradle Plugin gradle813 variant
+Configure multi-module compose resources
+Configure compose resources generation
+Configure Res object generation for commonMain
+Configure resource accessors generation for commonMain
+Configure resource accessors generation for commonTest
+Configure expect resource collectors generation for commonMain
+Configure resource accessors generation for jvmMain
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+Configure resource accessors generation for jvmTest
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Configure actual resource collectors generation for jvmMain
+Configure main resources for 'jvm' target
+Configure test resources for 'jvm' target
+Check that new 'org.jetbrains.kotlin.plugin.compose' was applied
+Configure resource accessors generation for jvmDev
+kotlin scripting plugin: created the scripting discovery configuration: devKotlinScriptDef
+Configure dev resources for 'jvm' target
+All projects evaluated.
+Task path ':shared:compileKotlinJvm' matched project ':shared'
+Task name matched 'compileKotlinJvm'
+Selected primary task 'compileKotlinJvm' from project :shared
+Tasks to be executed: [task ':shared:checkJvmMainComposeLibrariesCompatibility', task ':shared:kmpPartiallyResolvedDependenciesChecker', task ':shared:checkKotlinGradlePluginConfigurationErrors', task ':shared:convertXmlValueResourcesForCommonMain', task ':shared:copyNonXmlValueResourcesForCommonMain', task ':shared:prepareComposeResourcesTaskForCommonMain', task ':shared:generateResourceAccessorsForCommonMain', task ':shared:convertXmlValueResourcesForJvmMain', task ':shared:copyNonXmlValueResourcesForJvmMain', task ':shared:prepareComposeResourcesTaskForJvmMain', task ':shared:generateResourceAccessorsForJvmMain', task ':shared:generateActualResourceCollectorsForJvmMain', task ':shared:generateComposeResClass', task ':shared:generateExpectResourceCollectorsForCommonMain', task ':shared:compileKotlinJvm']
+Tasks that were excluded: []
+Resolve mutations for :shared:checkJvmMainComposeLibrariesCompatibility (Thread[#1822,Execution worker,5,main]) started.
+:shared:checkJvmMainComposeLibrariesCompatibility (Thread[#1821,included builds,5,main]) started.
+
+> Task :shared:checkJvmMainComposeLibrariesCompatibility
+Caching disabled for task ':shared:checkJvmMainComposeLibrariesCompatibility' because:
+  Not worth caching
+Task ':shared:checkJvmMainComposeLibrariesCompatibility' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Resolve mutations for :shared:kmpPartiallyResolvedDependenciesChecker (Thread[#1821,included builds,5,main]) started.
+:shared:kmpPartiallyResolvedDependenciesChecker (Thread[#1825,Execution worker Thread 4,5,main]) started.
+
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+Caching disabled for task ':shared:kmpPartiallyResolvedDependenciesChecker' because:
+  This task is not intended for execution
+Task ':shared:kmpPartiallyResolvedDependenciesChecker' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Execution stopped by some action with message: null
+Resolve mutations for :shared:checkKotlinGradlePluginConfigurationErrors (Thread[#1825,Execution worker Thread 4,5,main]) started.
+:shared:checkKotlinGradlePluginConfigurationErrors (Thread[#1825,Execution worker Thread 4,5,main]) started.
+
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':shared:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :shared:convertXmlValueResourcesForCommonMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+:shared:convertXmlValueResourcesForCommonMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+
+> Task :shared:convertXmlValueResourcesForCommonMain NO-SOURCE
+Skipping task ':shared:convertXmlValueResourcesForCommonMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:copyNonXmlValueResourcesForCommonMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+:shared:copyNonXmlValueResourcesForCommonMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+
+> Task :shared:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+Caching disabled for task ':shared:copyNonXmlValueResourcesForCommonMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:copyNonXmlValueResourcesForCommonMain' as it is up-to-date.
+Resolve mutations for :shared:prepareComposeResourcesTaskForCommonMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+:shared:prepareComposeResourcesTaskForCommonMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+
+> Task :shared:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+Caching disabled for task ':shared:prepareComposeResourcesTaskForCommonMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:prepareComposeResourcesTaskForCommonMain' as it is up-to-date.
+Resolve mutations for :shared:generateResourceAccessorsForCommonMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+:shared:generateResourceAccessorsForCommonMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+
+> Task :shared:generateResourceAccessorsForCommonMain UP-TO-DATE
+Caching disabled for task ':shared:generateResourceAccessorsForCommonMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:generateResourceAccessorsForCommonMain' as it is up-to-date.
+Resolve mutations for :shared:convertXmlValueResourcesForJvmMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+:shared:convertXmlValueResourcesForJvmMain (Thread[#1825,Execution worker Thread 4,5,main]) started.
+
+> Task :shared:convertXmlValueResourcesForJvmMain NO-SOURCE
+file or directory 'D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\preparedResources\jvmMain\composeResources', not found
+Skipping task ':shared:convertXmlValueResourcesForJvmMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:copyNonXmlValueResourcesForJvmMain (Thread[#1821,included builds,5,main]) started.
+:shared:copyNonXmlValueResourcesForJvmMain (Thread[#1821,included builds,5,main]) started.
+
+> Task :shared:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+file or directory 'D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\preparedResources\jvmMain\composeResources', not found
+Skipping task ':shared:copyNonXmlValueResourcesForJvmMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:prepareComposeResourcesTaskForJvmMain (Thread[#1821,included builds,5,main]) started.
+:shared:prepareComposeResourcesTaskForJvmMain (Thread[#1821,included builds,5,main]) started.
+
+> Task :shared:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+Skipping task ':shared:prepareComposeResourcesTaskForJvmMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:generateResourceAccessorsForJvmMain (Thread[#1821,included builds,5,main]) started.
+:shared:generateResourceAccessorsForJvmMain (Thread[#1821,included builds,5,main]) started.
+
+> Task :shared:generateResourceAccessorsForJvmMain NO-SOURCE
+Skipping task ':shared:generateResourceAccessorsForJvmMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:generateActualResourceCollectorsForJvmMain (Thread[#1821,included builds,5,main]) started.
+:shared:generateActualResourceCollectorsForJvmMain (Thread[#1821,included builds,5,main]) started.
+
+> Task :shared:generateActualResourceCollectorsForJvmMain UP-TO-DATE
+Caching disabled for task ':shared:generateActualResourceCollectorsForJvmMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:generateActualResourceCollectorsForJvmMain' as it is up-to-date.
+Resolve mutations for :shared:generateComposeResClass (Thread[#1821,included builds,5,main]) started.
+:shared:generateComposeResClass (Thread[#1821,included builds,5,main]) started.
+
+> Task :shared:generateComposeResClass UP-TO-DATE
+Caching disabled for task ':shared:generateComposeResClass' because:
+  IDE import task — not worth caching
+Skipping task ':shared:generateComposeResClass' as it is up-to-date.
+Resolve mutations for :shared:generateExpectResourceCollectorsForCommonMain (Thread[#1821,included builds,5,main]) started.
+:shared:generateExpectResourceCollectorsForCommonMain (Thread[#1821,included builds,5,main]) started.
+
+> Task :shared:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+Caching disabled for task ':shared:generateExpectResourceCollectorsForCommonMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:generateExpectResourceCollectorsForCommonMain' as it is up-to-date.
+Resolve mutations for :shared:compileKotlinJvm (Thread[#1821,included builds,5,main]) started.
+:shared:compileKotlinJvm (Thread[#1821,included builds,5,main]) started.
+
+> Task :shared:compileKotlinJvm FAILED
+Build cache key for task ':shared:compileKotlinJvm' is 382b03859e354a5ae4854fb1b6900cfb
+Task ':shared:compileKotlinJvm' is not up-to-date because:
+  Task has failed previously.
+The input changes require a full rebuild for incremental task ':shared:compileKotlinJvm'.
+file or directory 'D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\jvmMainResourceAccessors', not found
+file or directory 'D:\StudyPlanner\shared\src\jvmMain\java', not found
+file or directory 'D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\jvmMainResourceAccessors', not found
+file or directory 'D:\StudyPlanner\shared\src\jvmMain\java', not found
+file or directory 'D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\jvmMainResourceAccessors', not found
+file or directory 'D:\StudyPlanner\shared\src\jvmMain\java', not found
+file or directory 'D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\jvmMainResourceAccessors', not found
+file or directory 'D:\StudyPlanner\shared\src\jvmMain\java', not found
+file or directory 'D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\jvmMainResourceAccessors', not found
+file or directory 'D:\StudyPlanner\shared\src\jvmMain\java', not found
+Kotlin source files: D:\StudyPlanner\shared\src\jvmMain\kotlin\com\swe\studyplanner\Platform.jvm.kt, D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\jvmMainResourceCollectors\com\swe\studyplanner\resources\ActualResourceCollectors.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\App.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\Greeting.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\model\Models.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\model\PlannerData.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\Platform.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\theme\Gruvbox.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\AppSection.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\CalendarView.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\ClassesView.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\Components.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\CourseDetailView.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\dialogs\PlannerDialogs.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\Format.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\ResourcesView.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\Sidebar.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\TasksView.kt, D:\StudyPlanner\shared\src\commonMain\kotlin\com\swe\studyplanner\ui\TopBar.kt, D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\commonResClass\com\swe\studyplanner\resources\Res.kt, D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\commonMainResourceAccessors\com\swe\studyplanner\resources\Drawable0.commonMain.kt, D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\commonMainResourceCollectors\com\swe\studyplanner\resources\ExpectResourceCollectors.kt
+Java source files: 
+Script source files: 
+Script file extensions: 
+file or directory 'D:\StudyPlanner\shared\build\generated\compose\resourceGenerator\kotlin\jvmMainResourceAccessors', not found
+file or directory 'D:\StudyPlanner\shared\src\jvmMain\java', not found
+Using Kotlin/JVM incremental compilation
+[KOTLIN] Kotlin compilation 'jdkHome' argument: C:\Program Files\Java\jdk-25
+i: Options for KOTLIN DAEMON: IncrementalCompilationOptions(super=CompilationOptions(compilerMode=INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0], reportSeverity=2, requestedCompilationResults=[0], kotlinScriptExtensions=[], generateCompilerRefIndex=false), sourceChanges=org.jetbrains.kotlin.buildtools.api.SourcesChanges$Unknown@102292fa, classpathChanges=NotAvailableDueToMissingClasspathSnapshot, workingDir=D:\StudyPlanner\shared\build\kotlin\compileKotlinJvm\cacheable, multiModuleICSettings=null, icFeatures=IncrementalCompilationFeatures(usePreciseJavaTracking=true, withAbiSnapshot=false, preciseCompilationResultsBackup=true, keepIncrementalCompilationCachesInMemory=true, enableUnsafeIncrementalCompilationForMultiplatform=false, enableMonotonousIncrementalCompileSetExpansion=true), outputFiles=[D:\StudyPlanner\shared\build\classes\kotlin\jvm\main, D:\StudyPlanner\shared\build\kotlin\compileKotlinJvm\cacheable, D:\StudyPlanner\shared\build\kotlin\compileKotlinJvm\local-state])
+e: file:///D:/StudyPlanner/shared/src/commonMain/kotlin/com/swe/studyplanner/App.kt:150:99 Too many arguments for 'fun addCourse(name: String, code: String, schedule: String): Unit'.
+i: Finished executing kotlin compiler using DAEMON strategy
+Build e1e79a70-0493-4b6d-86e9-fc5bf1002f00 is closed
+
+[Incubating] Problems report is available at: file:///D:/StudyPlanner/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':shared:compileKotlinJvm'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to generate a Build Scan (Powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2s
+9 actionable tasks: 3 executed, 6 up-to-date
+Watched directory hierarchies: [D:\StudyPlanner]
