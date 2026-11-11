@@ -19,12 +19,12 @@ import kotlinx.datetime.LocalDate
 class PlannerData {
     val today: LocalDate = LocalDate.now()
 
-    val courses: List<Course> = listOf(
+    var courses: List<Course> by mutableStateOf(listOf(
         Course(1, "Software Engineering", "SWE 2050", "Dr. Alvarez", "Mon / Wed  10:00 - 11:15", Gruvbox.Blue),
         Course(2, "Operating Systems", "CS 3410", "Prof. Chen", "Tue / Thu  13:00 - 14:15", Gruvbox.Aqua),
         Course(3, "Linear Algebra", "MATH 2210", "Dr. Okafor", "Mon / Wed / Fri  09:00 - 09:50", Gruvbox.Yellow),
         Course(4, "Physics I", "PHYS 1010", "Dr. Singh", "Tue / Thu  08:00 - 09:15", Gruvbox.Purple),
-    )
+    ))
 
     var tasks: List<TaskItem> by mutableStateOf(listOf(
         // Keep all your existing TaskItem entries here.
@@ -99,6 +99,21 @@ class PlannerData {
             end = end,
             repeat = repeat,
             notes = notes,
+        )
+    }
+
+    fun addCourse(
+        name: String,
+        code: String,
+        schedule: String,
+    ) {
+        courses = courses + Course(
+            id = (courses.maxOfOrNull { it.id } ?: 0) + 1,
+            name = name,
+            code = code,
+            instructor = "TBD",
+            schedule = schedule,
+            color = Gruvbox.Blue,
         )
     }
 }

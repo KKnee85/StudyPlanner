@@ -141,7 +141,15 @@ fun App() {
                                         AppSection.Classes -> {
                                             val course = openCourse
                                             if (course == null) {
-                                                ClassesView(planner, compact) { openCourse = it }
+                                                ClassesView(planner = planner,
+                                                    compact = compact,
+                                                    onCourseClick = { course ->
+                                                        // Handle clicking a course
+                                                    },
+                                                    onAddCourse = { name, code, times ->
+                                                        planner.addCourse(name, code, times)
+                                                    }
+                                                )
                                             } else {
                                                 CourseDetailView(course, onBack = { openCourse = null }, compact = compact)
                                             }

@@ -12,14 +12,27 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +44,8 @@ import com.swe.studyplanner.model.PlannerData
 import com.swe.studyplanner.theme.Gruvbox
 
 @Composable
-fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) -> Unit) {
+fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) -> Unit, onAddCourse: (String, String, String) -> Unit) {
+    var showAddDialog by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(horizontal = if (compact) 16.dp else 28.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
@@ -43,6 +57,16 @@ fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) 
                 style = MaterialTheme.typography.labelSmall,
                 color = Gruvbox.Gray,
             )
+            
+            Spacer(Modifier.weight(1f))
+
+            OutlinedButton(
+                onClick = { showAddDialog = true }
+            ) {
+                Icon(Icons.Default.Add, null, Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Class")
+            }
         }
         Spacer(Modifier.height(14.dp))
         LazyVerticalGrid(
@@ -55,6 +79,17 @@ fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) 
                 CourseCard(course, planner, onCourseClick)
             }
         }
+    }
+    
+    // Display the dialog when requested
+   if (showAddDialog) {
+    ClassEntry(
+        onDismiss = { showAddDialog = false },
+        onAdd = { name, code, times ->
+            onAddCourse(name, code, times)
+            showAddDialog = false
+            }
+        )
     }
 }
 
@@ -115,4 +150,69 @@ private fun CourseCard(course: Course, planner: PlannerData, onClick: (Course) -
             }
         }
     }
+}
+
+@Composable
+private fun ClassEntry(
+    onDismiss: () -> Unit,
+    onAdd: (String, String, String) -> Unit
+    ) {
+    var name by remember { mutableStateOf("") }
+    var code by remember { mutableStateOf("") }
+    var times by remember { mutableStateOf("") }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+
+        title = {
+            Text("Add New Class")
+        },
+
+        text = {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Class Name") },
+                    singleLine = true
+                )
+
+                OutlinedTextField(
+                    value = code,
+                    onValueChange = { code = it },
+                    label = { Text("Course Code") },
+                    singleLine = true
+                )
+
+                OutlinedTextField(
+                    value = times,
+                    onValueChange = { times = it },
+                    label = { Text("Class Times") },
+                    placeholder = { Text("Mon/Wed 10:00 - 11:30") },
+                    singleLine = true
+                )
+            }
+        },
+
+        confirmButton = {
+            Button(
+                onClick = {
+                    onAdd(name, code, times)
+                },
+                enabled = name.isNotBlank() &&
+                          code.isNotBlank() &&
+                          times.isNotBlank()
+            ) {
+                Text("Add Class")
+            }
+        },
+
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
 }
