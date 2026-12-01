@@ -1,24 +1,34 @@
 package com.swe.studyplanner.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +41,10 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.swe.studyplanner.model.PlannerData
 import com.swe.studyplanner.model.TaskItem
+import com.swe.studyplanner.model.Priority
+import com.swe.studyplanner.model.Course
 import com.swe.studyplanner.theme.Gruvbox
+import kotlinx.datetime.LocalDate
 
 private enum class TaskFilter(val label: String) {
     All("All"),
@@ -43,6 +56,7 @@ private enum class TaskFilter(val label: String) {
 @Composable
 fun TasksView(planner: PlannerData, compact: Boolean) {
     var filter by remember { mutableStateOf(TaskFilter.All) }
+    var editingTask by remember { mutableStateOf<TaskItem?>(null) }
 
     val visible = when (filter) {
         TaskFilter.All -> planner.tasks
@@ -83,14 +97,24 @@ fun TasksView(planner: PlannerData, compact: Boolean) {
 
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(visible, key = { it.id }) { task ->
-                TaskCard(task, planner)
+                TaskCard(task, planner, onEdit = { editingTask = task })
             }
         }
     }
+    editingTask?.let { task ->
+        EditTaskDialog(task = task, planner = planner, onDismiss = { editingTask = null }, onSave = { updatedTask ->
+                planner.updateTask(updatedTask)
+                editingTask = null
+            }
+        )
+    }
 }
 
+ 
+
+
 @Composable
-private fun TaskCard(task: TaskItem, planner: PlannerData) {
+private fun TaskCard(task: TaskItem, planner: PlannerData, onEdit: () -> Unit) {
     val course = planner.course(task.courseId)
     val overdue = !task.done && task.dueDate < planner.today
 
@@ -131,6 +155,240 @@ private fun TaskCard(task: TaskItem, planner: PlannerData) {
                 }
             }
             PriorityBadge(task.priority)
+            
+            Spacer(Modifier.width(6.dp))
+
+            TextButton(onClick = onEdit) {
+                Text("Edit", color = Gruvbox.Green)
+            }
         }
     }
+}
+
+@Composable
+private fun EditTaskDialog(
+    task: TaskItem,
+    planner: PlannerData,
+    onDismiss: () -> Unit,
+    onSave: (TaskItem) -> Unit
+) {
+    var title by remember(task.id) {
+        mutableStateOf(task.title)
+    }
+
+    var dueDate by remember(task.id) {
+        mutableStateOf(task.dueDate.toString())
+    }
+
+    var dueTime by remember(task.id) {
+        mutableStateOf(task.dueTime)
+    }
+
+    var notes by remember(task.id) {
+        mutableStateOf(task.notes)
+    }
+
+    var selectedCourseId by remember(task.id) {
+        mutableStateOf(task.courseId)
+    }
+
+    var selectedPriority by remember(task.id) {
+        mutableStateOf(task.priority)
+    }
+
+    var courseMenuExpanded by remember {
+        mutableStateOf(false)
+    }
+
+    var priorityMenuExpanded by remember {
+        mutableStateOf(false)
+    }
+
+    var errorMessage by remember {
+        mutableStateOf<String?>(null)
+    }
+
+    val selectedCourse = planner.course(selectedCourseId)
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text("Edit Task", color = Gruvbox.Fg)
+        },
+        text = {
+            Column(
+                modifier = Modifier.width(420.dp)
+                    .heightIn(max = 560.dp)
+                    .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)) {
+
+                // Task title
+                OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Task Title") }, 
+                    singleLine = true, modifier = Modifier.fillMaxWidth())
+
+                // Course selection
+                Box {
+                    OutlinedTextField(value = selectedCourse?.let {"${it.code} - ${it.name}"} ?: "No course",
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Course") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    // Transparent clickable area for the dropdown.
+                    TextButton(
+                        onClick = {
+                            courseMenuExpanded = true
+                        },
+                        modifier = Modifier.align(Alignment.CenterEnd)
+                    ) {
+                        Text("Change")
+                    }
+
+                    DropdownMenu(
+                        expanded = courseMenuExpanded,
+                        onDismissRequest = {
+                            courseMenuExpanded = false
+                        }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("No course") },
+                            onClick = {
+                                selectedCourseId = null
+                                courseMenuExpanded = false
+                            }
+                        )
+
+                        planner.courses.forEach { course ->
+                            DropdownMenuItem(
+                                text = {
+                                    Text("${course.code} - ${course.name}")
+                                },
+                                onClick = {
+                                    selectedCourseId = course.id
+                                    courseMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+
+                // Due date
+                OutlinedTextField(
+                    value = dueDate,
+                    onValueChange = {
+                        dueDate = it
+                        errorMessage = null
+                    },
+                    label = { Text("Due Date") },
+                    placeholder = { Text("YYYY-MM-DD") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                // Due time
+                OutlinedTextField(
+                    value = dueTime,
+                    onValueChange = { dueTime = it },
+                    label = { Text("Due Time") },
+                    placeholder = { Text("e.g. 11:59 PM") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                // Priority selection
+                Box {
+                    OutlinedTextField(
+                        value = selectedPriority.label,
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Priority") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    TextButton(
+                        onClick = {
+                            priorityMenuExpanded = true
+                        },
+                        modifier = Modifier.align(Alignment.CenterEnd)
+                    ) {
+                        Text("Change")
+                    }
+
+                    DropdownMenu(
+                        expanded = priorityMenuExpanded,
+                        onDismissRequest = {
+                            priorityMenuExpanded = false
+                        }
+                    ) {
+                        Priority.entries.forEach { priority ->
+                            DropdownMenuItem(
+                                text = { Text(priority.label) },
+                                onClick = {
+                                    selectedPriority = priority
+                                    priorityMenuExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+
+                // Notes
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    label = { Text("Notes") },
+                    modifier = Modifier.fillMaxWidth(),
+                    minLines = 3
+                )
+
+                // Validation feedback
+                errorMessage?.let {
+                    Text(text = it, color = Gruvbox.Red, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = {
+                    val parsedDate = try {
+                        LocalDate.parse(dueDate.trim())
+                    } catch (e: Exception) {
+                        null
+                    }
+
+                    when {
+                        title.isBlank() -> {
+                            errorMessage = "Task title cannot be empty."
+                        }
+
+                        parsedDate == null -> {
+                            errorMessage =
+                                "Enter a valid date (YYYY-MM-DD)."
+                        }
+
+                        else -> {
+                            onSave(
+                                task.copy(
+                                    title = title.trim(),
+                                    courseId = selectedCourseId,
+                                    dueDate = parsedDate,
+                                    dueTime = dueTime,
+                                    priority = selectedPriority,
+                                    notes = notes
+                                )
+                            )
+                        }
+                    }
+                }
+            ) {
+                Text("Save Changes")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel", color = Gruvbox.Fg3)
+            }
+        },
+        containerColor = Gruvbox.Bg0
+    )
 }

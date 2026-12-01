@@ -14,13 +14,6 @@ import java.io.File
 class PlannerData {
     val today: LocalDate = LocalDate.now()
 
-    var courses: List<Course> by mutableStateOf(listOf(
-        Course(1, "Software Engineering", "SWE 2050", "Dr. Alvarez", "Mon / Wed  10:00 - 11:15", Gruvbox.Blue),
-        Course(2, "Operating Systems", "CS 3410", "Prof. Chen", "Tue / Thu  13:00 - 14:15", Gruvbox.Aqua),
-        Course(3, "Linear Algebra", "MATH 2210", "Dr. Okafor", "Mon / Wed / Fri  09:00 - 09:50", Gruvbox.Yellow),
-        Course(4, "Physics I", "PHYS 1010", "Dr. Singh", "Tue / Thu  08:00 - 09:15", Gruvbox.Purple),
-    ))
-
     private val studyPlannerDB = File(System.getProperty("user.home"), ".studyplanner_db.json")
 
     private val gson =
@@ -160,4 +153,21 @@ class PlannerData {
             color = Gruvbox.Blue,
         )
     }
+    
+    fun updateTask(updatedTask: TaskItem) {
+    tasks = tasks.map { task ->
+        if (task.id == updatedTask.id) updatedTask else task
+    }
+    saveToJson()
+    }
+    
+    fun updateCourse(updatedCourse: Course) {
+    courses = courses.map { course ->
+        if (course.id == updatedCourse.id) updatedCourse else course
+    }
+    saveToJson()
+    }
 }
+
+
+

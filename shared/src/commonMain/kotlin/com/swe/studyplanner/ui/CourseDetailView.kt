@@ -36,6 +36,12 @@ import androidx.compose.ui.unit.dp
 import com.swe.studyplanner.model.Course
 import com.swe.studyplanner.model.Priority
 import com.swe.studyplanner.theme.Gruvbox
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
 
 private data class DemoDeadline(val title: String, val due: String, val priority: Priority)
 private data class DemoSession(val day: String, val time: String, val place: String)
@@ -112,8 +118,9 @@ private fun demoFor(course: Course): CourseDemo = when (course.id) {
 }
 
 @Composable
-fun CourseDetailView(course: Course, onBack: () -> Unit, compact: Boolean) {
+fun CourseDetailView(course: Course, onBack: () -> Unit, compact: Boolean, onSaveCourse: (Course) -> Unit) {
     val demo = demoFor(course)
+    var editingCourse by remember { mutableStateOf<Course?>(null) }
 
     Column(
         modifier = Modifier
@@ -121,13 +128,26 @@ fun CourseDetailView(course: Course, onBack: () -> Unit, compact: Boolean) {
             .verticalScroll(rememberScrollState())
             .padding(horizontal = if (compact) 16.dp else 28.dp),
     ) {
-        TextButton(onClick = onBack, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        TextButton(
+            onClick = onBack,
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+        ) {
             Icon(Icons.Default.KeyboardArrowLeft, null, tint = Gruvbox.Fg2)
             Spacer(Modifier.width(4.dp))
             Text("All classes", color = Gruvbox.Fg2)
         }
-        Spacer(Modifier.height(8.dp))
 
+        TextButton(
+            onClick = { editingCourse = course }
+        ) {
+            Text("Edit", color = Gruvbox.Blue)
+        }
+    }
         // Header
         Surface(color = Gruvbox.Bg0, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
             Column {
@@ -200,6 +220,18 @@ fun CourseDetailView(course: Course, onBack: () -> Unit, compact: Boolean) {
         }
 
         Spacer(Modifier.height(24.dp))
+        
+        editingCourse?.let { selectedCourse -> EditCourseDialog( 
+            course = selectedCourse,
+            onDismiss = {
+                editingCourse = null
+            },
+            onSave = { updatedCourse ->
+                onSaveCourse(updatedCourse)
+                    editingCourse = null
+                }
+            )
+        }
     }
 }
 
@@ -214,4 +246,76 @@ private fun DetailSection(title: String, content: @Composable () -> Unit) {
             content()
         }
     }
+}
+
+@Composable
+fun EditCourseDialog(course: Course, onDismiss: () -> Unit, onSave: (Course) -> Unit) {
+    var name by remember(course.id) { mutableStateOf(course.name) }
+    var code by remember(course.id) { mutableStateOf(course.code) }
+    var instructor by remember(course.id) { mutableStateOf(course.instructor) }
+    var schedule by remember(course.id) { mutableStateOf(course.schedule) }
+    
+     AlertDialog(
+        onDismissRequest = onDismiss,
+
+        title = {
+            Text("Edit Course")
+        },
+
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Course Name") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = code,
+                    onValueChange = { code = it },
+                    label = { Text("Course Code") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = instructor,
+                    onValueChange = { instructor = it },
+                    label = { Text("Instructor") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = schedule,
+                    onValueChange = { schedule = it },
+                    label = { Text("Schedule") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        },
+
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    val updatedCourse = course.copy(
+                        name = name,
+                        code = code,
+                        instructor = instructor,
+                        schedule = schedule
+                    )
+
+                    onSave(updatedCourse)
+                },
+                enabled = name.isNotBlank() && code.isNotBlank()
+            ) {
+                Text("Save")
+            }
+        },
+
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
 }

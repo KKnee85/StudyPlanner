@@ -40,7 +40,6 @@ import com.swe.studyplanner.ui.Sidebar
 import com.swe.studyplanner.ui.TasksView
 import com.swe.studyplanner.ui.TopBar
 import com.swe.studyplanner.ui.dialogs.NewBlockDialog
-import com.swe.studyplanner.ui.dialogs.NewClassDialog
 import com.swe.studyplanner.ui.dialogs.NewTaskDialog
 
 private const val ZOOM_STEP = 0.05f
@@ -142,19 +141,26 @@ fun App() {
                                         AppSection.Classes -> {
                                             val course = openCourse
                                             if (course == null) {
-                                                ClassesView(
-                                                    planner = planner,
+                                                ClassesView(planner = planner,
                                                     compact = compact,
-                                                    onCourseClick = { openCourse = it },
-                                                    onNewClass = { dialog = PlannerDialog.NewClass },
-
+                                                    onCourseClick = { selectedCourse ->
+                                                        openCourse = selectedCourse
+                                                    },
+                                                    onAddCourse = { name, code, instructor, schedule ->
+                                                        planner.addCourse(name, code, instructor, schedule)
+                                                    }
                                                 )
                                             } else {
-                                                CourseDetailView(course, onBack = { openCourse = null }, compact = compact)
-                                            }
+                                                CourseDetailView(course = course, onBack = { openCourse = null }, compact = compact, 
+                                                    onSaveCourse = { updatedCourse -> 
+                                                        planner.updateCourse(updatedCourse)
+                                                        openCourse = updatedCourse
+                                                }
+                                            )
                                         }
-                                        AppSection.Resources -> ResourcesView(planner, compact)
                                     }
+                                    
+                                    AppSection.Resources -> ResourcesView(planner, compact)
                                 }
                             }
                         }
@@ -162,6 +168,7 @@ fun App() {
                 }
             }
         }
+    }
 
         // Visual only: both dialogs close on Save without storing anything.
         when (dialog) {
@@ -175,10 +182,7 @@ fun App() {
                 defaultDate = selectedDate,
                 onDismiss = { dialog = null },
             )
-            PlannerDialog.NewClass -> NewClassDialog(
-                planner = planner,
-                onDismiss = { dialog = null },
-            )
+            PlannerDialog.NewClass -> Unit
             null -> Unit
         }
     }
