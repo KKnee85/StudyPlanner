@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     kotlin("multiplatform")
     kotlin("plugin.compose")
@@ -5,7 +7,11 @@ plugins {
 }
 
 kotlin {
-    jvm()
+    jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_25)
+        }
+    }
 
     sourceSets {
         commonMain.dependencies {
@@ -20,6 +26,7 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)
             implementation(libs.kizitonwose.calendar.compose)
+            implementation(libs.gson)
         }
 
         commonTest.dependencies {
@@ -28,8 +35,12 @@ kotlin {
     }
 }
 
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
 compose.resources {
     packageOfResClass = "com.swe.studyplanner.resources"
-    // Generate public accessors so other modules (and previews) can use Res.*
     publicResClass = true
 }

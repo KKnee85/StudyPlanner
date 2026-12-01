@@ -40,6 +40,7 @@ import com.swe.studyplanner.ui.Sidebar
 import com.swe.studyplanner.ui.TasksView
 import com.swe.studyplanner.ui.TopBar
 import com.swe.studyplanner.ui.dialogs.NewBlockDialog
+import com.swe.studyplanner.ui.dialogs.NewClassDialog
 import com.swe.studyplanner.ui.dialogs.NewTaskDialog
 
 private const val ZOOM_STEP = 0.05f
@@ -141,14 +142,12 @@ fun App() {
                                         AppSection.Classes -> {
                                             val course = openCourse
                                             if (course == null) {
-                                                ClassesView(planner = planner,
+                                                ClassesView(
+                                                    planner = planner,
                                                     compact = compact,
-                                                    onCourseClick = { course ->
-                                                        openCourse = course
-                                                    },
-                                                    onAddCourse = { name, code, instructor, times ->
-                                                        planner.addCourse(name, code, instructor, times)
-                                                    }
+                                                    onCourseClick = { openCourse = it },
+                                                    onNewClass = { dialog = PlannerDialog.NewClass },
+
                                                 )
                                             } else {
                                                 CourseDetailView(course, onBack = { openCourse = null }, compact = compact)
@@ -174,6 +173,10 @@ fun App() {
             PlannerDialog.NewBlock -> NewBlockDialog(
                 planner = planner,
                 defaultDate = selectedDate,
+                onDismiss = { dialog = null },
+            )
+            PlannerDialog.NewClass -> NewClassDialog(
+                planner = planner,
                 onDismiss = { dialog = null },
             )
             null -> Unit
