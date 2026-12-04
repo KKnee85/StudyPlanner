@@ -20,6 +20,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
+import androidx.compose.material3.DatePickerFormatter
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -29,6 +32,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +40,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -273,18 +279,41 @@ private fun EditTaskDialog(
                     }
                 }
 
-                // Due date
-                OutlinedTextField(
-                    value = dueDate,
-                    onValueChange = {
-                        dueDate = it
-                        errorMessage = null
-                    },
-                    label = { Text("Due Date") },
-                    placeholder = { Text("YYYY-MM-DD") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                Box {
+                    // Due date
+                    OutlinedTextField(
+                        value = dueDate,
+                        onValueChange = {
+                            dueDate = it
+                            errorMessage = null
+                        },
+                        label = { Text("Due Date") },
+                        placeholder = { Text("Select Date") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    TextButton(
+                        onClick = {
+                            
+                        },
+                        modifier = Modifier.align(Alignment.CenterEnd)
+                    ) {
+                        Text("Change")
+                    }
+                    DatePicker(
+                        state = rememberDatePickerState(),
+                        dateFormatter = remember { DatePickerDefaults.dateFormatter() },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .graphicsLayer(
+                                scaleX = 1f,
+                                scaleY = 1f,
+                                transformOrigin = TransformOrigin(0f, 0f)
+                            )
+                    )
+                }
+                    Spacer(modifier = Modifier.height(16.dp)
+                    )
 
                 // Due time
                 OutlinedTextField(
