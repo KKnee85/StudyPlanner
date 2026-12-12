@@ -1,5 +1,6 @@
 package com.swe.studyplanner
 
+import com.swe.studyplanner.model.ResourceLink
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -49,7 +50,7 @@ private const val ZOOM_MAX = 1.6f
 @Composable
 @Preview
 @DevelopmentEntryPoint
-fun App() {
+fun App(onOpenResource: (ResourceLink) -> Unit = {}, onChooseFile: () -> String? = {null}) {
     StudyPlannerTheme {
         // Static prototype data: nothing here is created, edited or saved.
         val planner = remember { PlannerData() }
@@ -160,7 +161,12 @@ fun App() {
                                         }
                                     }
                                     
-                                    AppSection.Resources -> ResourcesView(planner, compact)
+                                    AppSection.Resources -> ResourcesView(
+                                        planner = planner,
+                                        compact = compact,
+                                        onOpenResource = onOpenResource,
+                                        onChooseFile = onChooseFile
+                                    )      
                                 }
                             }
                         }

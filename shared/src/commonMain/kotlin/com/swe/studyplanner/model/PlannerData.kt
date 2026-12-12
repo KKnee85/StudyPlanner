@@ -155,17 +155,35 @@ class PlannerData {
     }
     
     fun updateTask(updatedTask: TaskItem) {
-    tasks = tasks.map { task ->
-        if (task.id == updatedTask.id) updatedTask else task
-    }
-    saveToJson()
+        tasks = tasks.map { task ->
+            if (task.id == updatedTask.id) updatedTask else task
+        }
+        saveToJson()
     }
     
     fun updateCourse(updatedCourse: Course) {
-    courses = courses.map { course ->
-        if (course.id == updatedCourse.id) updatedCourse else course
+        courses = courses.map { course ->
+            if (course.id == updatedCourse.id) updatedCourse else course
+        }
+        saveToJson()
     }
-    saveToJson()
+    
+    fun addResource(resource: ResourceLink) {
+        resources = resources + resource
+        saveToJson()
+    }
+
+    fun updateResource(updatedResource: ResourceLink) {
+        resources = resources.map { resource ->
+            if (resource.id == updatedResource.id) updatedResource
+            else resource
+        }
+        saveToJson()
+    }
+
+    fun deleteResource(resourceId: Int) {
+        resources = resources.filter { it.id != resourceId }
+        saveToJson()
     }
 }
 
