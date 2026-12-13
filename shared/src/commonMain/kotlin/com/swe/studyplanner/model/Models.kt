@@ -15,6 +15,7 @@ data class ClassMeeting(
     val dayOfWeek: DayOfWeek,
     val start: String,
     val end: String,
+    val room: String? = null,
 )
 
 /** A class the student is taking (US-03 "Create Classes"). */

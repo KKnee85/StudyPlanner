@@ -293,7 +293,7 @@ fun DayPanel(
             Text("No classes scheduled.")
         } else {
             classesToday.forEach { (course, meeting) ->
-                Text("${meeting.start}–${meeting.end}  ·  ${course.name}")
+                Text("${meeting.timeAndRoomLabel()}  ·  ${course.name}")
             }
         }
 

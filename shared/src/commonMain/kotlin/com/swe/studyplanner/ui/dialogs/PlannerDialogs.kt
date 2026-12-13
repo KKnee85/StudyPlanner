@@ -299,6 +299,7 @@ private data class MeetingDraft(
     val day: DayOfWeek? = null,
     val start: String = "",
     val end: String = "",
+    val room: String = "",
 )
 
 
@@ -317,7 +318,7 @@ private fun MeetingDraft.toMeetingOrNull(): ClassMeeting? {
         return null
     }
 
-    return ClassMeeting(weekday, startTime, endTime)
+    return ClassMeeting(weekday, startTime, endTime, room.trim().ifEmpty { null })
 }
 
 @Composable
@@ -340,7 +341,7 @@ fun CourseScheduleDialog(
     var code by remember(course) { mutableStateOf(course?.code.orEmpty()) }
     var instructor by remember(course) { mutableStateOf(course?.instructor.orEmpty()) }
     var rows by remember(course) {
-        mutableStateOf(course?.schedule?.map { MeetingDraft(it.dayOfWeek, it.start, it.end) }
+        mutableStateOf(course?.schedule?.map { MeetingDraft(it.dayOfWeek, it.start, it.end, it.room.orEmpty()) }
             ?: listOf(MeetingDraft()))
     }
 
@@ -375,13 +376,17 @@ fun CourseScheduleDialog(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             rows.forEachIndexed { index, row ->
-                MeetingRow(
-                    meeting = row,
-                    onChange = { updated ->
-                        rows = rows.toMutableList().apply { set(index, updated) }
-                    },
-                    onRemove = { rows = rows.filterIndexed { i, _ -> i != index } },
-                )
+                val updateRow: (MeetingDraft) -> Unit = { updated ->
+                    rows = rows.toMutableList().apply { set(index, updated) }
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    MeetingRow(
+                        meeting = row,
+                        onChange = updateRow,
+                        onRemove = { rows = rows.filterIndexed { i, _ -> i != index } },
+                    )
+                    Field("Room (optional)", row.room, { updateRow(row.copy(room = it)) }, "e.g. ET204")
+                }
             }
         }
 
