@@ -34,14 +34,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.swe.studyplanner.model.Course
+import com.swe.studyplanner.ui.dialogs.CourseScheduleDialog
 import com.swe.studyplanner.model.Priority
 import com.swe.studyplanner.theme.Gruvbox
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
+
 
 private data class DemoDeadline(val title: String, val due: String, val priority: Priority)
 private data class DemoSession(val day: String, val time: String, val place: String)
@@ -161,7 +161,7 @@ fun CourseDetailView(course: Course, onBack: () -> Unit, compact: Boolean, onSav
                         Text(course.instructor, style = MaterialTheme.typography.bodySmall, color = Gruvbox.Fg2)
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text(course.schedule, style = MaterialTheme.typography.labelSmall, color = Gruvbox.Fg3, fontFamily = FontFamily.Monospace)
+                        Text(course.scheduleLabel(), style = MaterialTheme.typography.labelSmall, color = Gruvbox.Fg3, fontFamily = FontFamily.Monospace)
                     }
                 }
             }
@@ -221,15 +221,13 @@ fun CourseDetailView(course: Course, onBack: () -> Unit, compact: Boolean, onSav
 
         Spacer(Modifier.height(24.dp))
         
-        editingCourse?.let { selectedCourse -> EditCourseDialog( 
-            course = selectedCourse,
-            onDismiss = {
-                editingCourse = null
-            },
-            onSave = { updatedCourse ->
-                onSaveCourse(updatedCourse)
-                    editingCourse = null
-                }
+        editingCourse?.let { selectedCourse ->
+            CourseScheduleDialog(
+                course = selectedCourse,
+                onDismiss = { editingCourse = null },
+                onSave = { name, code, instructor, schedule ->
+                    onSaveCourse(selectedCourse.copy(name = name, code = code, instructor = instructor, schedule = schedule))
+                },
             )
         }
     }
@@ -246,76 +244,4 @@ private fun DetailSection(title: String, content: @Composable () -> Unit) {
             content()
         }
     }
-}
-
-@Composable
-fun EditCourseDialog(course: Course, onDismiss: () -> Unit, onSave: (Course) -> Unit) {
-    var name by remember(course.id) { mutableStateOf(course.name) }
-    var code by remember(course.id) { mutableStateOf(course.code) }
-    var instructor by remember(course.id) { mutableStateOf(course.instructor) }
-    var schedule by remember(course.id) { mutableStateOf(course.schedule) }
-    
-     AlertDialog(
-        onDismissRequest = onDismiss,
-
-        title = {
-            Text("Edit Course")
-        },
-
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Course Name") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                OutlinedTextField(
-                    value = code,
-                    onValueChange = { code = it },
-                    label = { Text("Course Code") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                OutlinedTextField(
-                    value = instructor,
-                    onValueChange = { instructor = it },
-                    label = { Text("Instructor") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                OutlinedTextField(
-                    value = schedule,
-                    onValueChange = { schedule = it },
-                    label = { Text("Schedule") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        },
-
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    val updatedCourse = course.copy(
-                        name = name,
-                        code = code,
-                        instructor = instructor,
-                        schedule = schedule
-                    )
-
-                    onSave(updatedCourse)
-                },
-                enabled = name.isNotBlank() && code.isNotBlank()
-            ) {
-                Text("Save")
-            }
-        },
-
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel")
-            }
-        }
-    )
 }

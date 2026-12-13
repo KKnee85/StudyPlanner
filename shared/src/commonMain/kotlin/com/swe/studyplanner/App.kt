@@ -146,9 +146,6 @@ fun App(onOpenResource: (ResourceLink) -> Unit = {}, onChooseFile: () -> String?
                                                     compact = compact,
                                                     onCourseClick = { selectedCourse ->
                                                         openCourse = selectedCourse
-                                                    },
-                                                    onAddCourse = { name, code, instructor, schedule ->
-                                                        planner.addCourse(name, code, instructor, schedule)
                                                     }
                                                 )
                                             } else {

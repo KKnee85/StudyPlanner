@@ -23,9 +23,9 @@ data class Course(
     val name: String,
     val code: String,
     val instructor: String,
-    val schedule: String,
+    val schedule: List<ClassMeeting>,
     val color: Color,
-    val meetings: List<ClassMeeting>? = null,
+
 )
 
 /** A deadline (US-06 "Schedule Due Dates"). */

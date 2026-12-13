@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.google.gson.GsonBuilder
+
 import com.kizitonwose.calendar.core.minusDays
 import com.kizitonwose.calendar.core.now
 import com.kizitonwose.calendar.core.plusDays
@@ -48,8 +49,7 @@ class PlannerData {
         name: String,
         code: String,
         instructor: String,
-        schedule: String,
-        meetings: List<ClassMeeting>,
+        schedule: List<ClassMeeting>,
     ) {
         courses = courses + Course(
             id = (courses.maxOfOrNull { it.id } ?: 0) + 1,
@@ -58,7 +58,7 @@ class PlannerData {
             instructor = instructor,
             schedule = schedule,
             color = Gruvbox.CourseColors[courses.size % Gruvbox.CourseColors.size],
-            meetings = meetings,
+
         )
         saveToJson()
     }
@@ -138,22 +138,7 @@ class PlannerData {
         }
     }
 
-    fun addCourse(
-        name: String,
-        code: String,
-        instructor: String,
-        schedule: String,
-    ) {
-        courses = courses + Course(
-            id = (courses.maxOfOrNull { it.id } ?: 0) + 1,
-            name = name,
-            code = code,
-            instructor = instructor,
-            schedule = schedule,
-            color = Gruvbox.Blue,
-        )
-    }
-    
+
     fun updateTask(updatedTask: TaskItem) {
         tasks = tasks.map { task ->
             if (task.id == updatedTask.id) updatedTask else task

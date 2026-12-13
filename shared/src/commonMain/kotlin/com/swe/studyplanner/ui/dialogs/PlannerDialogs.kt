@@ -43,8 +43,10 @@ import androidx.compose.ui.window.Dialog
 import com.swe.studyplanner.model.PlannerData
 import com.swe.studyplanner.model.Priority
 import com.swe.studyplanner.model.ClassMeeting
+import com.swe.studyplanner.model.Course
 import com.swe.studyplanner.theme.Gruvbox
 import com.swe.studyplanner.ui.SectionLabel
+import com.swe.studyplanner.ui.shortLabel
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.DayOfWeek
 
@@ -302,8 +304,6 @@ private data class MeetingDraft(
 
 private val meetingTimePattern = Regex("(?:[01][0-9]|2[0-3]):[0-5][0-9]")
 
-private fun DayOfWeek.shortLabel(): String =
-    name.take(3).lowercase().replaceFirstChar { it.uppercaseChar() }
 
 private fun MeetingDraft.toMeetingOrNull(): ClassMeeting? {
     val weekday = day ?: return null
@@ -325,10 +325,24 @@ fun NewClassDialog(
     planner: PlannerData,
     onDismiss: () -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var code by remember { mutableStateOf("") }
-    var instructor by remember { mutableStateOf("") }
-    var rows by remember { mutableStateOf(listOf(MeetingDraft())) }
+    CourseScheduleDialog(onDismiss = onDismiss, onSave = { name, code, instructor, schedule ->
+        planner.addCourse(name, code, instructor, schedule)
+    })
+}
+
+@Composable
+fun CourseScheduleDialog(
+    onDismiss: () -> Unit,
+    course: Course? = null,
+    onSave: (String, String, String, List<ClassMeeting>) -> Unit,
+) {
+    var name by remember(course) { mutableStateOf(course?.name.orEmpty()) }
+    var code by remember(course) { mutableStateOf(course?.code.orEmpty()) }
+    var instructor by remember(course) { mutableStateOf(course?.instructor.orEmpty()) }
+    var rows by remember(course) {
+        mutableStateOf(course?.schedule?.map { MeetingDraft(it.dayOfWeek, it.start, it.end) }
+            ?: listOf(MeetingDraft()))
+    }
 
     val meetings = rows.mapNotNull { it.toMeetingOrNull() }
     val canSave = name.isNotBlank() &&
@@ -336,21 +350,13 @@ fun NewClassDialog(
         meetings.size == rows.size
 
     PlannerDialogShell(
-        title = "New class",
-        confirmLabel = "Add class",
+        title = if (course == null) "New class" else "Edit class",
+        confirmLabel = if (course == null) "Add class" else "Save",
         confirmEnabled = canSave,
         onDismiss = onDismiss,
         onConfirm = {
             if (canSave) {
-                planner.addCourse(
-                    name = name.trim(),
-                    code = code.trim(),
-                    instructor = instructor.trim(),
-                    schedule = meetings.joinToString(" · ") { meeting ->
-                        "${meeting.dayOfWeek.shortLabel()} ${meeting.start}–${meeting.end}"
-                    },
-                    meetings = meetings,
-                )
+                onSave(name.trim(), code.trim(), instructor.trim(), meetings)
                 onDismiss()
             }
         },
@@ -374,11 +380,7 @@ fun NewClassDialog(
                     onChange = { updated ->
                         rows = rows.toMutableList().apply { set(index, updated) }
                     },
-                    onRemove = if (rows.size > 1) {
-                        { rows = rows.filterIndexed { i, _ -> i != index } }
-                    } else {
-                        null
-                    },
+                    onRemove = { rows = rows.filterIndexed { i, _ -> i != index } },
                 )
             }
         }

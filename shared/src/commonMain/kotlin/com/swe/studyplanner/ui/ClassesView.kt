@@ -19,16 +19,15 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,9 +41,10 @@ import androidx.compose.ui.unit.dp
 import com.swe.studyplanner.model.Course
 import com.swe.studyplanner.model.PlannerData
 import com.swe.studyplanner.theme.Gruvbox
+import com.swe.studyplanner.ui.dialogs.NewClassDialog
 
 @Composable
-fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) -> Unit, onAddCourse: (String, String, String, String) -> Unit) {
+fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) -> Unit) {
     var showAddDialog by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().padding(horizontal = if (compact) 16.dp else 28.dp)) {
@@ -81,13 +81,7 @@ fun ClassesView(planner: PlannerData, compact: Boolean, onCourseClick: (Course) 
     }
 
     if (showAddDialog) {
-        ClassEntry(
-            onDismiss = { showAddDialog = false },
-            onAdd = { name, code, instructor, schedule ->
-                onAddCourse(name, code, instructor, schedule)
-                showAddDialog = false
-            },
-        )
+        NewClassDialog(planner = planner, onDismiss = { showAddDialog = false })
     }
 }
 
@@ -124,7 +118,7 @@ private fun CourseCard(course: Course, planner: PlannerData, onClick: (Course) -
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = course.schedule,
+                    text = course.scheduleLabel(),
                     style = MaterialTheme.typography.labelSmall,
                     color = Gruvbox.Fg3,
                     fontFamily = FontFamily.Monospace,
@@ -148,72 +142,4 @@ private fun CourseCard(course: Course, planner: PlannerData, onClick: (Course) -
             }
         }
     }
-}
-
-@Composable
-private fun ClassEntry(
-    onDismiss: () -> Unit,
-    onAdd: (String, String, String, String) -> Unit,
-) {
-    var name by remember { mutableStateOf("") }
-    var code by remember { mutableStateOf("") }
-    var instructor by remember { mutableStateOf("") }
-    var times by remember { mutableStateOf("") }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text("Add New Class")
-        },
-        text = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Class Name") },
-                    singleLine = true,
-                )
-                OutlinedTextField(
-                    value = code,
-                    onValueChange = { code = it },
-                    label = { Text("Course Code") },
-                    singleLine = true,
-                )
-                OutlinedTextField(
-                    value = instructor,
-                    onValueChange = { instructor = it },
-                    label = { Text("Instructor Name") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = times,
-                    onValueChange = { times = it },
-                    label = { Text("Class Times") },
-                    placeholder = { Text("Mon/Wed 10:00 - 11:30") },
-                    singleLine = true,
-                )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    onAdd(name, code, instructor, times)
-                },
-                enabled = name.isNotBlank() &&
-                    code.isNotBlank() &&
-                    instructor.isNotBlank() &&
-                    times.isNotBlank(),
-            ) {
-                Text("Add Class")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel")
-            }
-        },
-    )
 }

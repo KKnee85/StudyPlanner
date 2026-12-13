@@ -248,7 +248,7 @@ fun DayPanel(
     val blocks = planner.blocksOn(date)
     val tasks = planner.tasksDueOn(date)
     val classesToday = planner.courses.flatMap { course ->
-        course.meetings.orEmpty()
+        course.schedule
             .filter { meeting -> meeting.dayOfWeek == date.dayOfWeek }
             .map { meeting -> course to meeting }
     }.sortedBy { (_, meeting) -> meeting.start }

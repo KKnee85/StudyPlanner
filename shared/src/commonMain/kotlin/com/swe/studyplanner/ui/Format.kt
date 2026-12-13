@@ -1,5 +1,7 @@
 package com.swe.studyplanner.ui
 
+import com.swe.studyplanner.model.Course
+import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.Month
 import kotlinx.datetime.YearMonth
@@ -7,6 +9,12 @@ import kotlinx.datetime.YearMonth
 fun Month.label(): String = name.lowercase().replaceFirstChar { it.uppercase() }
 
 fun Month.shortLabel(): String = label().take(3)
+
+fun DayOfWeek.shortLabel(): String = name.take(3).lowercase().replaceFirstChar { it.uppercaseChar() }
+
+fun Course.scheduleLabel(): String = schedule.joinToString(" · ") { meeting ->
+    "${meeting.dayOfWeek.shortLabel()} ${meeting.start}–${meeting.end}"
+}.ifEmpty { "No meetings scheduled" }
 
 /** "Monday, November 10" */
 fun LocalDate.longLabel(): String =
