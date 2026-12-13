@@ -149,8 +149,13 @@ fun App(onOpenResource: (ResourceLink) -> Unit = {}, onChooseFile: () -> String?
                                                     }
                                                 )
                                             } else {
-                                                CourseDetailView(course = course, onBack = { openCourse = null }, compact = compact, 
-                                                    onSaveCourse = { updatedCourse -> 
+                                                CourseDetailView(
+                                                    course = course,
+                                                    planner = planner,
+                                                    onBack = { openCourse = null },
+                                                    compact = compact,
+                                                    onOpenResource = onOpenResource,
+                                                    onSaveCourse = { updatedCourse ->
                                                         planner.updateCourse(updatedCourse)
                                                         openCourse = updatedCourse
                                                 }
