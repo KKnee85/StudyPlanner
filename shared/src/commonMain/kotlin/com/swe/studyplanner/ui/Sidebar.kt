@@ -38,6 +38,8 @@ fun Sidebar(
     onSelect: (AppSection) -> Unit,
     planner: PlannerData,
     compact: Boolean,
+    username: String,
+    onLogout: () -> Unit,
     zoom: Float,
     onZoomIn: () -> Unit,
     onZoomOut: () -> Unit,
@@ -69,7 +71,7 @@ fun Sidebar(
         ZoomControl(compact, zoom, onZoomIn, onZoomOut)
         if (!compact) {
             Spacer(Modifier.size(14.dp))
-            UserRow()
+            UserRow(username, onLogout)
         }
     }
 }
@@ -213,18 +215,30 @@ private fun ZoomButton(symbol: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun UserRow() {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            modifier = Modifier.size(30.dp).clip(CircleShape).background(Gruvbox.Bg2),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text("MH", style = MaterialTheme.typography.labelSmall, color = Gruvbox.Fg2)
+private fun UserRow(username: String, onLogout: () -> Unit) {
+    val initials = username.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.take(2)
+        .map { it.first().uppercaseChar() }.joinToString("")
+    Column {    
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(30.dp).clip(CircleShape).background(Gruvbox.Bg2),
+                contentAlignment = Alignment.Center,) {
+                    Text(initials, style = MaterialTheme.typography.labelSmall, color = Gruvbox.Fg2)
+                }
+            Spacer(Modifier.width(10.dp))
+            Column {
+                Text(username, style = MaterialTheme.typography.bodySmall, color = Gruvbox.Fg1)
+                Text("Student", style = MaterialTheme.typography.labelSmall, color = Gruvbox.Gray)
+            }
         }
-        Spacer(Modifier.width(10.dp))
-        Column {
-            Text("Student Name", style = MaterialTheme.typography.bodySmall, color = Gruvbox.Fg1)
-            Text("Student", style = MaterialTheme.typography.labelSmall, color = Gruvbox.Gray)
-        }
+        
+        Spacer(Modifier.height(8.dp))
+        Text(text = "Log Out", style = MaterialTheme.typography.labelMedium, color = Gruvbox.Red, 
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(6.dp))
+                .clickable(onClick = onLogout)
+                .padding(start = 40.dp, top = 6.dp, bottom = 6.dp)
+        )
     }
 }

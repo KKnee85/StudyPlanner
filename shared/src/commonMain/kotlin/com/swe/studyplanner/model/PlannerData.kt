@@ -12,10 +12,10 @@ import com.swe.studyplanner.theme.Gruvbox
 import kotlinx.datetime.LocalDate
 import java.io.File
 
-class PlannerData {
+class PlannerData(private val accountId: Int) {
     val today: LocalDate = LocalDate.now()
 
-    private val studyPlannerDB = File(System.getProperty("user.home"), ".studyplanner_db.json")
+    private val studyPlannerDB = File(System.getProperty("user.home"), ".studyplanner_user_$accountId.json")
 
     private val gson =
         GsonBuilder()
@@ -142,6 +142,7 @@ class PlannerData {
                     blocks,
                     resources,
                 )
+            studyPlannerDB.parentFile?.mkdirs()
             studyPlannerDB.writeText(gson.toJson(dbValues))
         } catch (e: Exception) {
             e.printStackTrace()

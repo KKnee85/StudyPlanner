@@ -29,7 +29,6 @@ import org.jetbrains.compose.reload.DevelopmentEntryPoint
 import com.swe.studyplanner.model.Course
 import com.swe.studyplanner.model.PlannerData
 import com.swe.studyplanner.theme.Gruvbox
-import com.swe.studyplanner.theme.StudyPlannerTheme
 import com.swe.studyplanner.ui.AppSection
 import com.swe.studyplanner.ui.CalendarGrid
 import com.swe.studyplanner.ui.ClassesView
@@ -51,10 +50,9 @@ private const val ZOOM_MAX = 1.6f
 @Composable
 @Preview
 @DevelopmentEntryPoint
-fun App(onOpenResource: (ResourceLink) -> Boolean = { false }, onChooseFile: () -> String? = { null }) {
-    StudyPlannerTheme {
+fun App(username: String = "Studnet", accountId: Int = 1, onLogout: () -> Unit = {}, onOpenResource: (ResourceLink) -> Boolean = { false }, onChooseFile: () -> String? = { null }) {
         // Static prototype data: nothing here is created, edited or saved.
-        val planner = remember { PlannerData() }
+        val planner = remember(accountId) { PlannerData(accountId) }
         var section by remember { mutableStateOf(AppSection.Calendar) }
         var selectedDate by remember { mutableStateOf(planner.today) }
         var openCourse by remember { mutableStateOf<Course?>(null) }
@@ -83,6 +81,8 @@ fun App(onOpenResource: (ResourceLink) -> Boolean = { false }, onChooseFile: () 
                             },
                             planner = planner,
                             compact = railOnly,
+                            username = username,
+                            onLogout = onLogout,
                             zoom = zoom,
                             onZoomIn = { zoom = (zoom + ZOOM_STEP).coerceAtMost(ZOOM_MAX) },
                             onZoomOut = { zoom = (zoom - ZOOM_STEP).coerceAtLeast(ZOOM_MIN) },
@@ -198,7 +198,7 @@ fun App(onOpenResource: (ResourceLink) -> Boolean = { false }, onChooseFile: () 
             null -> Unit
         }
     }
-}
+
 
 private fun subtitleFor(section: AppSection, planner: PlannerData): String = when (section) {
     AppSection.Calendar -> "Classes, deadlines and study blocks for the whole term"
