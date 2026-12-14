@@ -1,5 +1,6 @@
 package com.swe.studyplanner
 
+import com.swe.studyplanner.resources.openResource
 import com.swe.studyplanner.resources.chooseFile
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -45,21 +46,7 @@ fun main() = application {
             LocalDensity provides Density(UI_SCALE, fontScale = UI_SCALE)) {
             App(
                 onOpenResource = { resource ->
-                    try {
-                        if (resource.kind == "Link") {
-                            Desktop.getDesktop().browse(URI(resource.location))
-                        } else {
-                            val file = File(resource.location)
-
-                            if (file.exists()) {
-                                Desktop.getDesktop().open(file)
-                            } else {
-                                println("File could not be found: ${file.absolutePath}")
-                            }
-                        }
-                    } catch (e: Exception) {
-                        println("Could not open resource: ${e.message}")
-                    }
+                    openResource(resource)
                 },
                 onChooseFile = {
                     chooseFile()

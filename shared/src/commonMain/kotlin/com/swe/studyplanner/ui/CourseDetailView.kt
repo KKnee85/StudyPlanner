@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,6 +62,7 @@ fun CourseDetailView(
         .sortedWith(compareBy({ it.date }, { it.start }))
     val resources = planner.resources.filter { course.id in it.courseIds }
     var editingCourse by remember(course.id) { mutableStateOf(false) }
+    var showDeleteConfirmation by remember(course.id) { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -163,6 +165,18 @@ fun CourseDetailView(
         }
 
         Spacer(Modifier.height(24.dp))
+        
+        HorizontalDivider(color = Gruvbox.Bg1)
+        Spacer(Modifier.height(12.dp))
+        TextButton(
+            onClick = { showDeleteConfirmation = true },
+            modifier = Modifier.align(Alignment.End)) {
+            Text(
+                "Delete Class",
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+        Spacer(Modifier.height(16.dp))
     }
 
     if (editingCourse) {
@@ -174,7 +188,42 @@ fun CourseDetailView(
             },
         )
     }
-}
+    if (showDeleteConfirmation) {
+        AlertDialog(
+            onDismissRequest = {
+                showDeleteConfirmation = false
+            },
+            title = {
+                Text("Delete Class?")
+            },
+            text = {
+                Text(
+                    "Are you sure you want to delete ${course.name}? " +
+                    "Its deadlines and study blocks will be deleted. " +
+                    "Its resources will be preserved, but their association with this class will be removed."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        planner.deleteCourse(course.id)
+                        showDeleteConfirmation = false
+                        onBack()
+                    }) {
+                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showDeleteConfirmation = false
+                    }) {
+                    Text("Cancel")
+                    }
+                }
+            )
+        }
+    }
 
 @Composable
 private fun DetailSection(title: String, content: @Composable () -> Unit) {

@@ -165,6 +165,20 @@ class PlannerData {
         saveToJson()
     }
     
+    fun deleteCourse(courseId: Int) {
+        courses = courses.filter { it.id != courseId }
+        tasks = tasks.filter { it.courseId != courseId }
+        blocks = blocks.filter { it.courseId != courseId }
+
+        resources = resources.map { resource ->
+            resource.copy(
+                courseIds = resource.courseIds.filter { it != courseId }
+            )
+        }
+
+        saveToJson()
+    }
+    
     fun addResource(resource: ResourceLink) {
         resources = resources + resource
         saveToJson()
@@ -177,6 +191,7 @@ class PlannerData {
         }
         saveToJson()
     }
+
 
     fun deleteResource(resourceId: Int) {
         resources = resources.filter { it.id != resourceId }

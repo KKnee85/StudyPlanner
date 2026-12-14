@@ -51,7 +51,7 @@ private const val ZOOM_MAX = 1.6f
 @Composable
 @Preview
 @DevelopmentEntryPoint
-fun App(onOpenResource: (ResourceLink) -> Unit = {}, onChooseFile: () -> String? = {null}) {
+fun App(onOpenResource: (ResourceLink) -> Boolean = { false }, onChooseFile: () -> String? = { null }) {
     StudyPlannerTheme {
         // Static prototype data: nothing here is created, edited or saved.
         val planner = remember { PlannerData() }
@@ -156,7 +156,9 @@ fun App(onOpenResource: (ResourceLink) -> Unit = {}, onChooseFile: () -> String?
                                                     planner = planner,
                                                     onBack = { openCourse = null },
                                                     compact = compact,
-                                                    onOpenResource = onOpenResource,
+                                                    onOpenResource = { resource ->
+                                                        onOpenResource(resource)
+                                                    },
                                                     onSaveCourse = { updatedCourse ->
                                                         planner.updateCourse(updatedCourse)
                                                         openCourse = updatedCourse
@@ -169,8 +171,8 @@ fun App(onOpenResource: (ResourceLink) -> Unit = {}, onChooseFile: () -> String?
                                         planner = planner,
                                         compact = compact,
                                         onOpenResource = onOpenResource,
-                                        onChooseFile = onChooseFile
-                                    )      
+                                        onChooseFile = onChooseFile   
+                                    )  
                                 }
                             }
                         }

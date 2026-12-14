@@ -23,8 +23,11 @@ import com.swe.studyplanner.model.ResourceLink
 import com.swe.studyplanner.theme.Gruvbox
 
 @Composable
-fun ResourcesView(planner: PlannerData, compact: Boolean, onOpenResource: (ResourceLink) -> Unit, onChooseFile: () -> String?) {
+fun ResourcesView(planner: PlannerData, compact: Boolean, onOpenResource: (ResourceLink) -> Boolean, onChooseFile: () -> String?) {
     var showAddDialog by remember { mutableStateOf(false) }
+    var missingResource by remember { mutableStateOf<ResourceLink?>(null) }
+    var selectedResource by remember { mutableStateOf<ResourceLink?>(null) }
+    var showEditDialog by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(horizontal = if (compact) 16.dp else 28.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
@@ -50,7 +53,8 @@ fun ResourcesView(planner: PlannerData, compact: Boolean, onOpenResource: (Resou
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(planner.resources, key = { it.id }) { resource ->
                 ResourceCard(resource = resource, planner = planner,
-                    compact = compact, onOpenResource = onOpenResource)
+                    compact = compact, onOpenResource = onOpenResource, 
+                    onMissingFile = { missingResource = it }, onEditResource = { selectedResource = it })
             }
         }
     }
@@ -64,20 +68,132 @@ fun ResourcesView(planner: PlannerData, compact: Boolean, onOpenResource: (Resou
             onChooseFile = onChooseFile
         )
     }
+    if (selectedResource != null && !showEditDialog) {
+        val resource = selectedResource!!
+
+        AlertDialog(
+            onDismissRequest = { selectedResource = null },
+            title = {
+                Text("Edit Resource")
+            },
+            text = {
+                Text("What would you like to do with \"${resource.title}\"?")
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showEditDialog = true
+                    }) {
+                    Text("Edit")
+                }
+            },
+            dismissButton = {
+                Row {
+                    TextButton(
+                        onClick = {
+                            planner.deleteResource(resource.id)
+                            selectedResource = null
+                        }) {
+                        Text(
+                            "Delete",
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+
+                    TextButton(
+                        onClick = { selectedResource = null }) {
+                        Text("Cancel")
+                        }
+                    }
+            }   
+        )
+    }
+    if (showEditDialog && selectedResource != null) {
+        AddResourceDialog(
+            planner = planner,
+            existingResource = selectedResource,
+            onDismiss = {
+                showEditDialog = false
+                selectedResource = null
+            },
+            onAdd = { updatedResource ->
+                planner.updateResource(updatedResource)
+                showEditDialog = false
+                selectedResource = null
+            },
+            onChooseFile = onChooseFile
+        )
+    }
+    if (missingResource != null) {
+        val resource = missingResource!!
+
+        AlertDialog(
+            onDismissRequest = { missingResource = null },
+            title = {
+                Text("File Not Found")
+            },
+            text = {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "The file associated with \"${resource.title}\" could not be found."
+                )
+                Text(
+                    "It may have been moved or deleted. Would you like to update its location or remove this resource?"
+                )
+                Text(
+                    resource.location,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Gruvbox.Gray
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    onChooseFile()?.let { newPath ->
+                        planner.updateResource(
+                            resource.copy(location = newPath)
+                        )
+                        missingResource = null
+                    }
+                }
+            ) {
+                Text("Update File Path")
+            }
+        },
+        dismissButton = {
+            Row {
+                TextButton(
+                    onClick = {
+                        planner.deleteResource(resource.id)
+                        missingResource = null
+                    }) {
+                    Text(
+                        "Delete Resource",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                TextButton(
+                    onClick = { missingResource = null }) {
+                    Text("Cancel")
+                    }
+                }
+            }
+        )
+    }
 }
 
 @Composable
-private fun AddResourceDialog(planner: PlannerData, onDismiss: () -> Unit, onAdd: (ResourceLink) -> Unit, onChooseFile: () -> String?) {
-    var title by remember { mutableStateOf("") }
-    var location by remember { mutableStateOf("") }
-    var kind by remember { mutableStateOf("Link") }
-
-    var selectedCourseIds by remember {
-        mutableStateOf(setOf<Int>())
-    }
+private fun AddResourceDialog(planner: PlannerData, onDismiss: () -> Unit, onAdd: (ResourceLink) -> Unit, onChooseFile: () -> String?, existingResource: ResourceLink? = null) {
+    var title by remember(existingResource) { mutableStateOf(existingResource?.title ?: "") }
+    var location by remember(existingResource) { mutableStateOf(existingResource?.location ?: "") }
+    var kind by remember(existingResource) { mutableStateOf(existingResource?.kind ?: "Link") }
+    var selectedCourseIds by remember(existingResource) { mutableStateOf(existingResource?.courseIds?.toSet() ?: emptySet()) }
+    
     AlertDialog(onDismissRequest = onDismiss,
         title = {
-            Text("Add Resource")
+            Text(if (existingResource == null) "Add Resource" else "Edit Resource")
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -215,8 +331,8 @@ private fun AddResourceDialog(planner: PlannerData, onDismiss: () -> Unit, onAdd
                 enabled = title.isNotBlank() &&
                     location.isNotBlank(),
                 onClick = {
-                    val nextId =
-                        (planner.resources.maxOfOrNull { it.id } ?: 0) + 1
+                    val nextId = existingResource?.id
+                        ?: (planner.resources.maxOfOrNull { it.id } ?: 0) + 1
 
                     onAdd(
                         ResourceLink(
@@ -229,10 +345,10 @@ private fun AddResourceDialog(planner: PlannerData, onDismiss: () -> Unit, onAdd
                     )
                 }
             ) {
-                Text("Add Resource")
+                Text(if (existingResource == null) "Add Resource" else "Save Changes")
             }
         },
-
+        
         dismissButton = {
             TextButton(onClick = onDismiss) {
                 Text("Cancel")
@@ -243,11 +359,18 @@ private fun AddResourceDialog(planner: PlannerData, onDismiss: () -> Unit, onAdd
 
 
 @Composable
-private fun ResourceCard(resource: ResourceLink, planner: PlannerData, compact: Boolean, onOpenResource: (ResourceLink) -> Unit) {
+private fun ResourceCard(resource: ResourceLink, planner: PlannerData, compact: Boolean, onOpenResource: (ResourceLink) -> Boolean, onMissingFile: (ResourceLink) -> Unit, onEditResource: (ResourceLink) -> Unit) {
     val courses = resource.courseIds.mapNotNull {
         planner.course(it)
     }
-    Surface(onClick = { onOpenResource(resource) },
+    Surface(
+        onClick = {
+            if (!onOpenResource(resource)) {
+                if (resource.kind == "File") {
+                onMissingFile(resource)
+                }
+            }
+        },
         color = Gruvbox.Bg0,
         shape = RoundedCornerShape(10.dp),
         modifier = Modifier.fillMaxWidth()) {
@@ -298,6 +421,13 @@ private fun ResourceCard(resource: ResourceLink, planner: PlannerData, compact: 
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+            }
+            
+            Spacer(Modifier.width(8.dp))
+
+            TextButton(
+                onClick = { onEditResource(resource) }) {
+                Text("Edit")
             }
 
             if (!compact) {
