@@ -1,4 +1,4 @@
-# Original Vs Implementation
+# Original Vs Final Implementation
 missing requirements implemented as original described
 
 ## FR1 User Registration
@@ -12,6 +12,12 @@ Reduced to just a standard username and password, no email or phone number verif
 Users shall be able to log in/out, login shall accept username/email or phone number and password.
 ### Final Implementation
 Username and password verification but not type cast.
+
+## FR4 Scheduling
+### Original
+Users shall be able to schedule study blocks, due dates, and test times with options to associate each to 0 or more classes. Scheduled blocks must have configurable titles, time slots, and notification settings. Scheduling conflicts must be automatically recognized producing a prompt to update or ignore.
+### Final Implementation
+Due dates and test time condensed to tasks, no notification settings.
 
 ## FR5 Calendar View
 ### Original
