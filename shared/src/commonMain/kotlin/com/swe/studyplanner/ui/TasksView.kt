@@ -217,6 +217,25 @@ private fun EditTaskDialog(
 
     val selectedCourse = planner.course(selectedCourseId)
     var showDatePicker by remember(task.id) { mutableStateOf(false) }
+    var confirmingDelete by remember(task.id) { mutableStateOf(false) }
+
+    if (confirmingDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmingDelete = false },
+            title = { Text("Delete task?") },
+            text = { Text("Delete \"${task.title}\"? This cannot be undone.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    planner.deleteTask(task.id)
+                    onDismiss()
+                }) { Text("Delete", color = Gruvbox.Red) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmingDelete = false }) { Text("Cancel") }
+            },
+        )
+        return
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -356,6 +375,10 @@ private fun EditTaskDialog(
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 3
                 )
+
+                TextButton(onClick = { confirmingDelete = true }) {
+                    Text("Delete task", color = Gruvbox.Red)
+                }
 
                 // Validation feedback
                 errorMessage?.let {

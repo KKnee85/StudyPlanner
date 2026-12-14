@@ -114,6 +114,11 @@ class PlannerData {
         saveToJson()
     }
 
+    fun deleteTask(id: Int) {
+        tasks = tasks.filterNot { it.id == id }
+        saveToJson()
+    }
+
     fun deleteBlock(id: Int) {
         blocks = blocks.filterNot { it.id == id }
         saveToJson()
