@@ -139,8 +139,8 @@ fun App(username: String = "Studnet", accountId: Int = 1, onLogout: () -> Unit =
                                                 modifier = Modifier.fillMaxWidth().height(260.dp),
                                             )
                                         }
-                                        AppSection.Tasks -> TasksView(planner, compact)
-                                        AppSection.Blocks -> BlockView(planner, compact)
+                                        AppSection.Tasks -> TasksView(planner, compact, onNew = { dialog = PlannerDialog.NewTask })
+                                        AppSection.Blocks -> BlockView(planner, compact, onNew = { dialog = PlannerDialog.NewBlock })
                                         AppSection.Classes -> {
                                             val course = openCourse
                                             if (course == null) {

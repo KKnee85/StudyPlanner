@@ -4,6 +4,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,7 +49,7 @@ private enum class BlockFilter(val label: String) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun BlockView(planner: PlannerData, compact: Boolean) {
+fun BlockView(planner: PlannerData, compact: Boolean, onNew: () -> Unit) {
     var filter by remember { mutableStateOf(BlockFilter.All) }
     var editingBlock by remember { mutableStateOf<StudyBlock?>(null) }
     var now by remember { mutableStateOf(LocalDateTime.now()) }
@@ -51,20 +58,30 @@ fun BlockView(planner: PlannerData, compact: Boolean) {
         .sortedWith(compareBy({ it.date }, { it.start }))
 
     Column(Modifier.fillMaxSize().padding(horizontal = if (compact) 16.dp else 28.dp)) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            BlockFilter.entries.forEach { option ->
-                FilterChip(
-                    selected = filter == option,
-                    onClick = { filter = option },
-                    label = { Text(option.label) },
-                    shape = RoundedCornerShape(8.dp),
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = Gruvbox.Bg2,
-                        selectedLabelColor = Gruvbox.Green,
-                        labelColor = Gruvbox.Fg3,
-                        containerColor = Gruvbox.Bg0,
-                    ),
-                )
+        Row(verticalAlignment = Alignment.Top) {
+            FlowRow(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                BlockFilter.entries.forEach { option ->
+                    FilterChip(
+                        selected = filter == option,
+                        onClick = { filter = option },
+                        label = { Text(option.label) },
+                        shape = RoundedCornerShape(8.dp),
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = Gruvbox.Bg2,
+                            selectedLabelColor = Gruvbox.Green,
+                            labelColor = Gruvbox.Fg3,
+                            containerColor = Gruvbox.Bg0,
+                        ),
+                    )
+                }
+            }
+            OutlinedButton(onClick = onNew){
+                Icon(Icons.Default.Add, null, Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Block")
             }
         }
         if (visible.isEmpty()) {
