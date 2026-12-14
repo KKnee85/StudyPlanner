@@ -139,8 +139,8 @@ fun App(onOpenResource: (ResourceLink) -> Boolean = { false }, onChooseFile: () 
                                                 modifier = Modifier.fillMaxWidth().height(260.dp),
                                             )
                                         }
-                                        AppSection.Tasks -> TasksView(planner, compact)
-                                        AppSection.Blocks -> BlockView(planner, compact)
+                                        AppSection.Tasks -> TasksView(planner, compact, onNew = { dialog = PlannerDialog.NewTask })
+                                        AppSection.Blocks -> BlockView(planner, compact, onNew = { dialog = PlannerDialog.NewBlock })
                                         AppSection.Classes -> {
                                             val course = openCourse
                                             if (course == null) {

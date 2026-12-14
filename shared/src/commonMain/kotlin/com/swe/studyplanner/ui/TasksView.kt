@@ -44,6 +44,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
 import com.swe.studyplanner.model.PlannerData
 import com.swe.studyplanner.model.TaskItem
 import com.swe.studyplanner.model.Priority
@@ -62,7 +67,7 @@ private enum class TaskFilter(val label: String) {
 }
 
 @Composable
-fun TasksView(planner: PlannerData, compact: Boolean) {
+fun TasksView(planner: PlannerData, compact: Boolean, onNew: () -> Unit) {
     var filter by remember { mutableStateOf(TaskFilter.All) }
     var editingTask by remember { mutableStateOf<TaskItem?>(null) }
 
@@ -98,6 +103,12 @@ fun TasksView(planner: PlannerData, compact: Boolean) {
                         selectedBorderColor = Gruvbox.Bg3,
                     ),
                 )
+            }
+            Spacer(Modifier.weight(1f))
+            OutlinedButton(onClick = onNew) {
+                Icon(Icons.Default.Add, null, Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Task")
             }
         }
 
