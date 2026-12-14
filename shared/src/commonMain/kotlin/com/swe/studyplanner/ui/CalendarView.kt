@@ -182,10 +182,14 @@ private fun DayCell(
     val isToday = day.date == planner.today
     val inMonth = day.position == DayPosition.MonthDate
 
-    val markers = (planner.blocksOn(day.date).mapNotNull { planner.course(it.courseId)?.color } +
-        planner.tasksDueOn(day.date).map { planner.course(it.courseId)?.color ?: Gruvbox.Gray })
+    val markers = buildList {
+        planner.classesOn(day.date).mapTo(this) { (course, _) -> course.color }
+        planner.blocksOn(day.date).mapNotNullTo(this) { planner.course(it.courseId)?.color }
+        planner.tasksDueOn(day.date).mapTo(this) { planner.course(it.courseId)?.color ?:
+        Gruvbox.Gray }
+    }
         .distinct()
-        .take(3)
+        .take(4)
 
     Box(
         modifier = Modifier
@@ -247,11 +251,7 @@ fun DayPanel(
 ) {
     val blocks = planner.blocksOn(date)
     val tasks = planner.tasksDueOn(date)
-    val classesToday = planner.courses.flatMap { course ->
-        course.schedule
-            .filter { meeting -> meeting.dayOfWeek == date.dayOfWeek }
-            .map { meeting -> course to meeting }
-    }.sortedBy { (_, meeting) -> meeting.start }
+    val classesToday = planner.classesOn(date)
 
     Column(
         modifier = modifier

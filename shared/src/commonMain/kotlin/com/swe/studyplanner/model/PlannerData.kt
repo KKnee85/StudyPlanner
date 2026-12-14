@@ -45,6 +45,15 @@ class PlannerData {
 
     fun blocksOn(date: LocalDate): List<StudyBlock> = blocks.filter { it.date == date }.sortedBy { it.start }
 
+    fun classesOn(date: LocalDate): List<Pair<Course, ClassMeeting>> =
+        courses
+            .flatMap { course ->
+                course.schedule
+                    .filter { it.dayOfWeek == date.dayOfWeek }
+                    .map { course to it }
+            }
+            .sortedBy { (_, meeting) -> meeting.start }
+
     fun addCourse(
         name: String,
         code: String,
