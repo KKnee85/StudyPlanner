@@ -107,6 +107,18 @@ class PlannerData {
         saveToJson()
     }
 
+    fun updateBlock(updatedBlock: StudyBlock) {
+        blocks = blocks.map { block ->
+            if (block.id == updatedBlock.id) updatedBlock else block
+        }
+        saveToJson()
+    }
+
+    fun deleteBlock(id: Int) {
+        blocks = blocks.filterNot { it.id == id }
+        saveToJson()
+    }
+
     fun saveToJson() {
         try {
             val dbValues =

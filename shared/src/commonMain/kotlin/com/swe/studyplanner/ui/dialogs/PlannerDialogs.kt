@@ -43,6 +43,7 @@ import androidx.compose.ui.window.Dialog
 import com.swe.studyplanner.model.PlannerData
 import com.swe.studyplanner.model.Priority
 import com.swe.studyplanner.model.ClassMeeting
+import com.swe.studyplanner.model.StudyBlock
 import com.swe.studyplanner.model.Course
 import com.swe.studyplanner.theme.Gruvbox
 import com.swe.studyplanner.ui.SectionLabel
@@ -238,13 +239,33 @@ fun NewBlockDialog(
     planner: PlannerData,
     defaultDate: LocalDate,
     onDismiss: () -> Unit,
+    block: StudyBlock? = null,
 ) {
-    var title by remember { mutableStateOf("") }
-    var dateText by remember { mutableStateOf(defaultDate.toString()) }
-    var start by remember { mutableStateOf("18:00") }
-    var end by remember { mutableStateOf("20:00") }
-    var courseId by remember { mutableStateOf<Int?>(null) }
-    var repeat by remember { mutableStateOf("Once") }
+    var title by remember(block) { mutableStateOf(block?.title.orEmpty()) }
+    var dateText by remember(block, defaultDate) { mutableStateOf((block?.date ?: defaultDate).toString()) }
+    var start by remember(block) { mutableStateOf(block?.start ?: "18:00") }
+    var end by remember(block) { mutableStateOf(block?.end ?: "20:00") }
+    var courseId by remember(block) { mutableStateOf(block?.courseId) }
+    var repeat by remember(block) { mutableStateOf(block?.repeat ?: "Once") }
+    var confirmingDelete by remember(block) { mutableStateOf(false) }
+
+    if (block != null && confirmingDelete) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmingDelete = false },
+            title = { Text("Delete study block?") },
+            text = { Text("Delete \"${block.title}\"? This cannot be undone.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    planner.deleteBlock(block.id)
+                    onDismiss()
+                }) { Text("Delete", color = Gruvbox.Red) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmingDelete = false }) { Text("Cancel") }
+            },
+        )
+        return
+    }
 
     val blockDate = runCatching { LocalDate.parse(dateText.trim()) }.getOrNull() // Checks for valid date or null
     val startTime = start.trim()
@@ -253,21 +274,24 @@ fun NewBlockDialog(
     val validEndTime = Regex("([01][0-9]|2[0-3]):[0-5][0-9]").matches(endTime)
 
     PlannerDialogShell(
-        title = "New study block",
-        confirmLabel = "Add block",
-        confirmEnabled = title.isNotBlank() && blockDate != null && validStartTime && validEndTime,
+        title = if (block == null) "New study block" else "Edit study block",
+        confirmLabel = if (block == null) "Add block" else "Save changes",
+        confirmEnabled = title.isNotBlank() && blockDate != null && validStartTime && validEndTime && endTime > startTime,
         onDismiss = onDismiss,
         onConfirm = {
-            if (blockDate != null && title.isNotBlank() && validStartTime && validEndTime) {
-                planner.addBlock(
-                    title = title.trim(),
-                    courseId = courseId,
-                    date = blockDate,
-                    start = startTime,
-                    end = endTime,
-                    repeat = repeat,
-                    notes = "",
-                )
+            if (blockDate != null && title.isNotBlank() && validStartTime && validEndTime && endTime > startTime) {
+                if (block == null) {
+                    planner.addBlock(title.trim(), courseId, blockDate, startTime, endTime, repeat, notes = "")
+                } else {
+                    planner.updateBlock(block.copy(
+                        title = title.trim(),
+                        courseId = courseId,
+                        date = blockDate,
+                        start = startTime,
+                        end = endTime,
+                        repeat = repeat,
+                    ))
+                }
                 onDismiss()
             }
         }
@@ -290,6 +314,12 @@ fun NewBlockDialog(
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("Once", "Weekly", "Bi-weekly").forEach { option ->
                 Chip(option, selected = repeat == option) { repeat = option }
+            }
+        }
+        if (block != null) {
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = { confirmingDelete = true }) {
+                Text("Delete study block", color = Gruvbox.Red)
             }
         }
     }

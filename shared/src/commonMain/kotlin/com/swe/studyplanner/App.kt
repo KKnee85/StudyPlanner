@@ -38,6 +38,7 @@ import com.swe.studyplanner.ui.DayPanel
 import com.swe.studyplanner.ui.PlannerDialog
 import com.swe.studyplanner.ui.ResourcesView
 import com.swe.studyplanner.ui.Sidebar
+import com.swe.studyplanner.ui.BlockView
 import com.swe.studyplanner.ui.TasksView
 import com.swe.studyplanner.ui.TopBar
 import com.swe.studyplanner.ui.dialogs.NewBlockDialog
@@ -139,6 +140,7 @@ fun App(onOpenResource: (ResourceLink) -> Unit = {}, onChooseFile: () -> String?
                                             )
                                         }
                                         AppSection.Tasks -> TasksView(planner, compact)
+                                        AppSection.Blocks -> BlockView(planner, compact)
                                         AppSection.Classes -> {
                                             val course = openCourse
                                             if (course == null) {
@@ -204,6 +206,7 @@ private fun subtitleFor(section: AppSection, planner: PlannerData): String = whe
         val overdue = planner.tasks.count { !it.done && it.dueDate < planner.today }
         "$open open · $done done · $overdue overdue"
     }
+    AppSection.Blocks -> "${planner.blocks.size} scheduled study blocks"
     AppSection.Classes -> "${planner.courses.size} classes this term"
     AppSection.Resources -> "${planner.resources.size} saved resources"
 }
