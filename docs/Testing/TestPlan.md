@@ -13,8 +13,7 @@ Screenshots may be included for status support.
 
 ## Recording Results
 
-The status column in the testing table will store the result Pass, Fail, or Blocked. Enter Blocked when a feature is unavailable, Pass 
-when a feature passes its tests, and Fail when a feature does not behave as expected.
+The tables for testing are located in [TestSuite.md](TestSuite.md). The status column in the testing table will store the result Passed, Failed, or Blocked. Enter Blocked when a feature is unavailable, Passed when a feature passes its tests, and Failed when a feature does not behave as expected.
 
 ## Requirements to confirm
 

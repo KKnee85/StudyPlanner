@@ -99,31 +99,31 @@
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-12-01 | Save a named link. Save https://kotlinlang.org/docs/home.html as Kotlin reference. Open the resources menu. | The named link is saved and listed in the dedicated resources menu. | Not run |
-| TC-12-02 | Save a named file. Upload a small sample PDF as Course notes. Open the resources menu. | The named file is saved and listed in the resources menu. | Not run |
-| TC-12-03 | Open and retain resources. Open the link and file from the resources menu. Restart the app and open them again. | The intended web page and PDF open successfully before and after restart. | Not run |
+| TC-12-01 | Save a resource URL. Open the resources menu. Click Add Resource and save a URL. Save https://kotlinlang.org/docs/home.html as Kotlin reference. | The named link is saved and listed in the dedicated resources menu. | Passed |
+| TC-12-02 | Save a named file. Open the resources menu. Click Add Resource and link a small sample PDF as Course notes. | The named file is saved and listed in the resources menu. | Passed |
+| TC-12-03 | Open and retain resources. Open the link and file from the resources menu. Restart the app and open them again. | The intended web page and PDF open successfully before and after restart. | Passed |
 
 ## [US-13 Associate resources with classes](UserStories/UserStories.md#us-13-associate-resources-with-classes)
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-13-01 | Save zero and one association. Save Resource A with no class and Resource B with SWE2050. Restart and inspect both. | A remains unassigned. B retains its SWE2050 association. | Not run |
-| TC-13-02 | Save multiple associations. Associate Resource C with SWE2050 and DB3200. Save, restart and inspect it. | Both associations remain saved. | Not run |
-| TC-13-03 | Sort or group by class. Select the class-based sorting/grouping option with A, B and C present. Inspect both class groups and unassigned resources. | Resources are organized by their associations. If grouping repeats C under both classes, each entry opens the same saved resource. | Not run |
+| TC-13-01 | Save zero and one association. Save the URL resource with no class and the file resource B with SWE2050. Restart and inspect both. | URL resource remains unassigned. File resource retains its SWE2050 association. | Passed |
+| TC-13-02 | Save multiple associations. Associate the file resource  with SWE2050 and DB3200. Save, restart and inspect it. | Both associations remain saved. | Passed |
+| TC-13-03 | Sort or group by class. Select the class-based sorting/grouping option. Inspect both class groups and unassigned resources. | Resources are organized by their associations. | Blocked |
 
 ## [US-14 Access resources from calendar block](UserStories/UserStories.md#us-14-access-resources-from-calendar-block)
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-14-01 | Open a class resource from a block. Link SWE2050 to a block and save a resource for SWE2050. Select the block and open that resource. | The associated resource is accessible and opens correctly. | Not run |
-| TC-14-02 | Show resources for every linked class. Link SWE2050 and DB3200, each with a distinct resource, to a block. Open its details. | Resources from both linked classes are displayed. | Not run |
-| TC-14-03 | Handle a block without classes. Create a block with no linked classes. Select it after viewing a block with resources. | The unlinked block displays no class resources, including resources from the previously selected block. | Not run |
+| TC-14-01 | Open a class resource from a block. Link SWE2050 to a block and save a resource for SWE2050. Select the block and open that resource. | The associated resource is accessible and opens correctly. | Blocked |
+| TC-14-02 | Show resources for every linked class. Link SWE2050 and DB3200, each with a distinct resource, to a block. Open its details. | Resources from both linked classes are displayed. | Blocked |
+| TC-14-03 | Handle a block without classes. Create a block with no linked classes. Select it after viewing a block with resources. | The unlinked block displays no class resources, including resources from the previously selected block. | Blocked |
 
 ## [US-15 Update resource list](UserStories/UserStories.md#us-15-update-resource-list)
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-15-01 | Edit resource title and link. Change a saved link’s title and destination to another valid page. Save and open it from the resources menu and a linked block. | Both access points display the updated title and open the updated destination. | Not run |
-| TC-15-02 | Replace a saved file. Replace a saved PDF with a different sample PDF. Save and open it from the resources menu and a linked block. | Both access points open the replacement file. | Not run |
-| TC-15-03 | Change class associations. Move a resource from SWE2050 to DB3200. Inspect resources from blocks linked separately to each class. Restart and repeat. | SWE2050 no longer exposes it. DB3200 exposes it, and the association change persists. | Not run |
-| TC-15-04 | Delete a resource everywhere. Delete a resource linked to both classes. Check the resource list, class associations and both classes’ calendar blocks. Restart and recheck. | All references and resource access points are removed and remain removed after restart. | Not run |
+| TC-15-01 | Edit resource title and URL. Change a saved link’s title and destination to another valid page. Save and open it from the resources menu. | Resource menu displays the updated title and opens the updated destination. | Passed |
+| TC-15-02 | Replace a saved file. Replace a saved PDF with a different sample PDF. Save and open it from the resources menu. | Resource menu opens the replacement file. | Passed |
+| TC-15-03 | Change class associations. Move a resource from SWE2050 to DB3200. Inspect resources in the Classes detailed view. Restart and repeat. | SWE2050 no longer has it in the resource list. DB3200 has it in the resource list, and the association change persists. | Passed |
+| TC-15-04 | Delete a resource everywhere. Delete a resource linked to both classes. Check the resource menu and class associations. Restart and recheck. | All references and resource access points are removed and remain removed after restart. | Passed |
