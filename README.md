@@ -36,7 +36,7 @@ no separate Gradle install is needed.
 ./gradlew test                   # run the tests
 ```
 
-On Windows use `gradlew.bat` instead of `./gradlew`.
+On Windows use `gradlew.bat` instead of `./gradlew` to exectue in Command Prompt.
 
 ### Source layout
 

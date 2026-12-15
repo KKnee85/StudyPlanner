@@ -9,7 +9,6 @@ and Status. The tester will follow test steps and record a status based on an ex
 ## Preparation and Test Data
 
 Testing will start with a new test account and JSON data file. Data will be defined in the Steps section of the table.
-Screenshots may be included for status support.
 
 ## Recording Results
 
