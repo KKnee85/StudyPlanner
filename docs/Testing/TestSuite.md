@@ -53,12 +53,12 @@
 
 ## [US-07 Receive Conflict Notification](UserStories/UserStories.md#us-07-receive-conflict-notification)
 
-| Test ID  | Action                               | Steps                                                                                                    | Expected Result                                                                            | Status  |
-| -------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------- |
-| TC-07-01 | Detect overlap and offer adjustment. | Save Block A on D, 10:00–11:00. Attempt Block B on D, 10:30–11:30.                                       | The system notifies the student of the overlap and prompts whether to adjust the schedule. | Passed |
-| TC-07-02 | Detect full containment.             | With Block A present, attempt a block from 10:15–10:45 on D, then a block from 09:30–11:30.              | Both overlapping ranges trigger a conflict notification.                                   | Passed |
-| TC-07-03 | Verify an automated suggestion.      | Trigger a conflict. Inspect the proposed replacement date/time against all existing blocks on that date. | A suggestion is generated and its entire time range is free of existing blocks.            | Not Implemented |
-| TC-07-04 | Check separate times and dates.      | Attempt a non-overlapping block on D from 13:00–14:00 and another block on D + 1 from 10:00–11:00.       | Neither attempt triggers an overlap notification for Block A.                              | Passed |
+| Test ID  | Action                               | Steps                                                                                                    | Expected Result                                                                            | Status          |
+| -------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------- |
+| TC-07-01 | Detect overlap and offer adjustment. | Save Block A on D, 10:00–11:00. Attempt Block B on D, 10:30–11:30.                                       | The system notifies the student of the overlap and prompts whether to adjust the schedule. | Passed          |
+| TC-07-02 | Detect full containment.             | With Block A present, attempt a block from 10:15–10:45 on D, then a block from 09:30–11:30.              | Both overlapping ranges trigger a conflict notification.                                   | Passed          |
+| TC-07-03 | Verify an automated suggestion.      | Trigger a conflict. Inspect the proposed replacement date/time against all existing blocks on that date. | A suggestion is generated and its entire time range is free of existing blocks.            | Blocked         |
+| TC-07-04 | Check separate times and dates.      | Attempt a non-overlapping block on D from 13:00–14:00 and another block on D + 1 from 10:00–11:00.       | Neither attempt triggers an overlap notification for Block A.                              | Passed          |
 
 ## [US-08 View My Calendar](UserStories/UserStories.md#us-08-view-my-calendar)
 
