@@ -9,7 +9,9 @@ import com.kizitonwose.calendar.core.minusDays
 import com.kizitonwose.calendar.core.now
 import com.kizitonwose.calendar.core.plusDays
 import com.swe.studyplanner.theme.Gruvbox
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
 import java.io.File
 
 class PlannerData(private val accountId: Int) {
@@ -72,7 +74,8 @@ class PlannerData(private val accountId: Int) {
         saveToJson()
     }
 
-    fun addTask( // Adds task to TaskItem (will have to update with final data storage)
+    fun addTask(
+        // Adds task to TaskItem (will have to update with final data storage)
         title: String,
         courseId: Int?,
         dueDate: LocalDate,
@@ -81,19 +84,20 @@ class PlannerData(private val accountId: Int) {
         notes: String,
     ) {
         tasks = tasks +
-            TaskItem(
-                id = (tasks.maxOfOrNull { it.id } ?: 0) + 1,
-                title = title,
-                courseId = courseId,
-                dueDate = dueDate,
-                dueTime = dueTime,
-                priority = priority,
-                notes = notes,
-            )
+                TaskItem(
+                    id = (tasks.maxOfOrNull { it.id } ?: 0) + 1,
+                    title = title,
+                    courseId = courseId,
+                    dueDate = dueDate,
+                    dueTime = dueTime,
+                    priority = priority,
+                    notes = notes,
+                )
         saveToJson()
     }
 
-    fun addBlock( // Adds block to StudyBlock (will have to update)
+    fun addBlock(
+        // Adds block to StudyBlock (will have to update)
         title: String,
         courseId: Int?,
         date: LocalDate,
@@ -103,16 +107,16 @@ class PlannerData(private val accountId: Int) {
         notes: String,
     ) {
         blocks = blocks +
-            StudyBlock(
-                id = (blocks.maxOfOrNull { it.id } ?: 0) + 1,
-                title = title,
-                courseId = courseId,
-                date = date,
-                start = start,
-                end = end,
-                repeat = repeat,
-                notes = notes,
-            )
+                StudyBlock(
+                    id = (blocks.maxOfOrNull { it.id } ?: 0) + 1,
+                    title = title,
+                    courseId = courseId,
+                    date = date,
+                    start = start,
+                    end = end,
+                    repeat = repeat,
+                    notes = notes,
+                )
         saveToJson()
     }
 
@@ -172,14 +176,14 @@ class PlannerData(private val accountId: Int) {
         }
         saveToJson()
     }
-    
+
     fun updateCourse(updatedCourse: Course) {
         courses = courses.map { course ->
             if (course.id == updatedCourse.id) updatedCourse else course
         }
         saveToJson()
     }
-    
+
     fun deleteCourse(courseId: Int) {
         courses = courses.filter { it.id != courseId }
         tasks = tasks.filter { it.courseId != courseId }
@@ -193,7 +197,7 @@ class PlannerData(private val accountId: Int) {
 
         saveToJson()
     }
-    
+
     fun addResource(resource: ResourceLink) {
         resources = resources + resource
         saveToJson()
@@ -211,6 +215,38 @@ class PlannerData(private val accountId: Int) {
     fun deleteResource(resourceId: Int) {
         resources = resources.filter { it.id != resourceId }
         saveToJson()
+    }
+
+    fun conflictsFor(
+        date: LocalDate, start: String, end: String, repeat: String, ignoreBlockId: Int? = null,
+    ): List<String> {
+        val stepDays = when (repeat) {
+            "Weekly" -> 7; "Bi-weekly" -> 14; else -> 0
+        }
+        val dates = if (stepDays == 0) listOf(date)
+        else (0 until 16).map { date.plus(it * stepDays, DateTimeUnit.DAY) }
+        val found = linkedSetOf<String>()
+        for (date in dates) {
+            blocksOn(date)
+                .filter { it.id != ignoreBlockId && overlaps(start, end, it.start, it.end) }
+                .forEach {
+                    found += "Overlaps with study block \"${it.title\" (${it.start}-{it.end})}"}
+                    classesOn(date)
+                        .filter { (_, m) -> overlaps(start, end, m.start, m.end) }
+                        .forEach { (c, m) -> found += "Overlaps ${c.code} class (${m.start}-${m.end}" }
+                }
+            }
+        return found.toList()
+        }
+
+    fun conflictsOn(date: LocalDate): List<String> {
+        val timeSlots = blocksOn(date).map { TimeSlot(it.title, it.start, it.end) } + classesOn(date).map { (c, m) -> TimeSlot(c.code, m.start, m.end) }
+        return buildList {
+            for (i in timeSlots.indices) for (j in i + 1 until timeSlots.size) {
+                if (overlaps(timeSlots[i].start, timeSlots[i].end, timeSlots[j].start, timeSlots[j].end))
+                    add("${timeSlots[i].label} overlaps with ${timeSlots[j].label}")
+            }
+        }
     }
 }
 
