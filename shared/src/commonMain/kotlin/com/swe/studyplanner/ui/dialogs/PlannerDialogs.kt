@@ -272,10 +272,18 @@ fun NewBlockDialog(
     val validStartTime = Regex("([01][0-9]|2[0-3]):[0-5][0-9]").matches(startTime) // Checks for valid time format
     val endTime = end.trim()
     val validEndTime = Regex("([01][0-9]|2[0-3]):[0-5][0-9]").matches(endTime)
+    val timesOk = validStartTime && validEndTime && endTime > startTime
+    val conflicts = if (blockDate != null && timesOk)
+        planner.conflictsFor(blockDate, startTime, endTime, repeat, ignoreBlockId = block?.id)
+    else emptyList()
 
     PlannerDialogShell(
         title = if (block == null) "New study block" else "Edit study block",
-        confirmLabel = if (block == null) "Add block" else "Save changes",
+        confirmLabel = when {
+            conflicts.isNotEmpty() -> "Save anyway"
+            block ==null -> "Add block"
+            else -> "Save changes"
+        },
         confirmEnabled = title.isNotBlank() && blockDate != null && validStartTime && validEndTime && endTime > startTime,
         onDismiss = onDismiss,
         onConfirm = {
@@ -303,6 +311,23 @@ fun NewBlockDialog(
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) { Field("Start", start, { start = it }, "HH:MM") }
             Column(Modifier.weight(1f)) { Field("End", end, { end = it }, "HH:MM") }
+        }
+        if (conflicts.isNotEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            conflicts.take(3).forEach {
+                Text(
+                    "⚠ $it",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Gruvbox.Yellow
+                )
+            }
+            if (conflicts.size > 3) {
+                Text(
+                    "+${conflicts.size - 3} more",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Gruvbox.Gray,
+                )
+            }
         }
         Spacer(Modifier.height(16.dp))
         SectionLabel("Class")

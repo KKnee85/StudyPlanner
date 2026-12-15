@@ -283,6 +283,14 @@ fun DayPanel(
             }
         }
 
+        val conflicts = planner.conflictsOn(date)
+        if (conflicts.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            conflicts.forEach {
+                Text("⚠ $it", style = MaterialTheme.typography.bodySmall, color = Gruvbox.Yellow)
+            }
+        }
+
         Spacer(Modifier.height(18.dp))
         HorizontalDivider(color = Gruvbox.Bg1)
         Spacer(Modifier.height(16.dp))

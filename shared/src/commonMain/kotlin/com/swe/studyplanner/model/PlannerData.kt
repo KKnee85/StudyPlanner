@@ -45,7 +45,7 @@ class PlannerData(private val accountId: Int) {
 
     fun tasksDueOn(date: LocalDate): List<TaskItem> = tasks.filter { it.dueDate == date }
 
-    fun blocksOn(date: LocalDate): List<StudyBlock> = blocks.filter { it.date == date }.sortedBy { it.start }
+    fun blocksOn(date: LocalDate): List<StudyBlock> = blocks.filter { it.occursOn(date) }.sortedBy { it.start }
 
     fun classesOn(date: LocalDate): List<Pair<Course, ClassMeeting>> =
         courses
@@ -226,18 +226,16 @@ class PlannerData(private val accountId: Int) {
         val dates = if (stepDays == 0) listOf(date)
         else (0 until 16).map { date.plus(it * stepDays, DateTimeUnit.DAY) }
         val found = linkedSetOf<String>()
-        for (date in dates) {
-            blocksOn(date)
+        for (day in dates) {
+            blocksOn(day)
                 .filter { it.id != ignoreBlockId && overlaps(start, end, it.start, it.end) }
-                .forEach {
-                    found += "Overlaps with study block \"${it.title\" (${it.start}-{it.end})}"}
-                    classesOn(date)
-                        .filter { (_, m) -> overlaps(start, end, m.start, m.end) }
-                        .forEach { (c, m) -> found += "Overlaps ${c.code} class (${m.start}-${m.end}" }
+                .forEach { found += "Overlaps study block \"${it.title}\" (${it.start}–${it.end})" }
+            classesOn(day)
+                .filter { (_, m) -> overlaps(start, end, m.start, m.end) }
+                .forEach { (c, m) -> found += "Overlaps ${c.code} class (${m.start}-${m.end})" }
                 }
-            }
         return found.toList()
-        }
+    }
 
     fun conflictsOn(date: LocalDate): List<String> {
         val timeSlots = blocksOn(date).map { TimeSlot(it.title, it.start, it.end) } + classesOn(date).map { (c, m) -> TimeSlot(c.code, m.start, m.end) }
