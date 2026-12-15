@@ -2,7 +2,7 @@
 
 ## What Went Well
 
-- Delivered core functionality and usable system
+- Delivered core functionality and a usable system
 - Completed product backlog
 
 ## What Could Improve
