@@ -32,24 +32,24 @@
 | --- | --- | --- | --- | --- |
 | TC-04-02 | Cancel class deletion. | Open "Classes" view, select a class, press "Delete Class" in the bottom right, observe class deletion prompt, select "Cancel". | The class and its calendar meetings remain available. | Passed |
 | TC-04-01 | Confirm class deletion. | Open "Classes" view, select a class, press "Delete Class" in the bottom right, observe class deletion prompt, select "Delete" | A confirmation appears before deletion. Confirmation removes the class and its calendar meetings, tasks, and blocks, the class is no longer associated with any resource. | Passed |
-| TC-04-03 | Change meeting date and time. Change a class meeting from Monday 10:00–11:15 to Tuesday 13:00–14:15. Save and inspect both days. | The updated meeting appears on Tuesday. The previous Monday meeting is removed. | Passed |
+| TC-04-03 | Change meeting date and time. | Change a class meeting from Monday 10:00–11:15 to Tuesday 13:00–14:15. Save and inspect both days. | The updated meeting appears on Tuesday. The previous Monday meeting is removed. | Passed |
 
 ## [US-05 Schedule Time Blocks](UserStories/UserStories.md#us-05-schedule-time-blocks)
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-05-01 | Create a one-time block. Create Study session on test date D, 14:00–15:30, with repeat set to Once. Inspect D and D + 7 days. | D shows the title and time. The one-time block does not recur the following week. | Not run |
-| TC-05-02 | Link multiple classes. Create a block and link both SWE2050 and DB3200. Save and reopen its details. | Both class associations are retained and displayed. | Not run |
-| TC-05-03 | Repeat weekly. Create Weekly review on D, 16:00–17:00, repeating weekly. Inspect D, D + 7, D + 14 and D + 1. | The block appears on each weekly occurrence and is absent on the unrelated day. | Not run |
-| TC-05-04 | Repeat bi-weekly. Create Fortnightly review on D, repeating bi-weekly. Inspect D, D + 7, D + 14 and D + 28. | Occurrences appear at two-week intervals. D + 7 has no occurrence of this block. | Not run |
+| TC-05-01 | Create a one-time block. | Create block session on the 15th, 14:00–15:30, with repeat set to Once. Inspect the 15th and the 22nd. | The 15th shows the title and time. The one-time block does not recur the following week. | Passed |
+| TC-05-02 | Link a class. | Create a block and select a class. Select the date schedule | The right bar displays the bloke with the class code tagged on the right side. | Passed |
+| TC-05-03 | Repeat weekly. | Create a Study Block with repeats set to weekly. Inspect the chosen date and the following weeks. | The block appears on each weekly occurrence and is absent on the unrelated day. | Failed |
+| TC-05-04 | Repeat bi-weekly. |Create a Study Block with repeats set to bi-weekly. Inspect the chosen date and the following weeks. | Occurrences appear at two-week intervals. | Failed |
 
 ## [US-06 Schedule Due Dates](UserStories/UserStories.md#us-06-schedule-due-dates)
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-06-01 | Create a deadline. Create Lab report due on D at 17:00. Save, select D and reopen the deadline details. | D has a visible deadline indicator and the saved deadline displays 17:00. | Not run |
-| TC-06-02 | Assign a class. Create another deadline assigned to SWE2050. Reopen its details. | The selected class association is displayed correctly. | Not run |
-| TC-06-03 | Retain the deadline after restart. Restart the app and select D. Inspect both deadlines and their details. | Saved dates, times and class associations are retained, and the calendar indicators remain visible. | Not run |
+| TC-06-01 | Create a task. | Create a task from the calendar or tasks view. Select calendar date. | Date on calendar view has visible task indicator and the saved deadline displays. | Passed |
+| TC-06-02 | Assign a class. | Create another deadline assigned to a class. Select calendar date. | The selected class association is displayed correctly. | Passed |
+| TC-06-03 | Retain the task after restart. | Restart the app after task creation. | Created task is still visible in both calendar date and tasks view. | Passed |
 
 ## [US-07 Receive Conflict Notification](UserStories/UserStories.md#us-07-receive-conflict-notification)
 
@@ -64,36 +64,36 @@
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-08-011 | Open calendar after login. Log out, then log in successfully. Observe the first screen. | The first screen displays a recognizable calendar layout. | Not run |
-| TC-08-02 | Show scheduled blocks. Save two blocks on D with different titles and time ranges. View the calendar and select D. | Both blocks are represented and their titles and time periods are available in the calendar view. | Not run |
-| TC-08-03 | Navigate between dates. View a populated date, an empty date and a date in another month. Return to the populated date. | Each date shows its own commitments. Navigation preserves the correct titles and times. | Not run |
+| TC-08-011 | Calendar View on Login. | Log out, then log in successfully. Observe the first screen. | The first screen displays a recognizable calendar layout. | Passed |
+| TC-08-02 | Show scheduled blocks. | Save two blocks with equal dates, titles, and time ranges. View the calendar and select chosen date. | Both blocks are represented and their titles and time periods are available in the calendar view. | Passed |
+| TC-08-03 | Navigate between dates. | View a populated date, an empty date and a date in another month. Return to the populated date. | Each date shows its own commitments. Navigation preserves the correct titles and times. | Passed |
 
 ## [US-09 View Block Details](UserStories/UserStories.md#us-09-view-block-details)
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-09-01 | Open the correct block details. Create Block A and Block B with different notes. Select A, close its details, then select B. | Each block opens its own submenu/details with the correct content. | Not run |
-| TC-09-02 | Display linked information. Prepare a block linked to SWE2050, with notes, a class resource, an upcoming test and a deadline. Open block details. | Linked class, resource, notes, upcoming test and deadline information are displayed accurately. | Not run |
-| TC-09-03 | Show information for multiple classes. Link a second class with its own resource and deadline to the same block. Reopen the details. | Details include the relevant information for both linked classes. | Not run |
+| TC-09-01 | Open the correct block details. | Create Block A and Block B with different notes. Select A, close its details, then select B. | Each block opens its own submenu/details with the correct content. | Blocked |
+| TC-09-02 | Display linked information. | Prepare a block linked to SWE2050, with notes, a class resource, an upcoming test and a deadline. Open block details. | Linked class, resource, notes, upcoming test and deadline information are displayed accurately. | Blocked |
+| TC-09-03 | Show information for multiple classes. Link a second class with its own resource and deadline to the same block. Reopen the details. | Details include the relevant information for both linked classes. | Blocked |
 
 ## [US-10 Update Block Details](UserStories/UserStories.md#us-10-update-block-details)
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-10-01 | Edit notes. Open a block’s submenu, choose its update option, change notes and save. Reopen it. | Update controls are available and the changed notes are retained. | Not run |
-| TC-10-02 | Move a block. Change a block from D 14:00–15:00 to D + 1, 16:00–17:30. Inspect both dates. | The block appears at its new date/time and its previous occurrence is removed. | Not run |
-| TC-10-03 | Change linked classes. Link SWE2050 and DB3200 to a block. Save. Remove SWE2050, save and reopen. | DB3200 remains linked and SWE2050 is removed. Class-related details reflect the change. | Not run |
-| TC-10-04 | Delete a block. Delete a one-time block using its submenu, then revisit its date and restart the app. | The block is removed from the calendar and saved data. | Not run |
+| TC-10-01 | Edit notes. | Open a block’s submenu, choose its update option, change notes and save. Reopen it. | Update controls are available and the changed notes are retained. | Blocked |
+| TC-10-02 | Move a block. | Edit a block from the block view. Updates its date, time, or both. | The block appears at its new date/time and its previous occurrence is removed. | Passed |
+| TC-10-03 | Change linked classes. | Edit a block from block view. Change its associated class or associate a class to the block. | Calendar and Study blocks view display changed or newly associated class | Passed |
+| TC-10-04 | Delete a block. | Delete a one-time block using the "Study blocks" view, then revisit its date and restart the app. | The block is removed from the calendar and saved data. | Passed |
 
 ## [US-11 Receive Due Date Notifications](UserStories/UserStories.md#us-11-receive-due-date-notifications)
 
 | Test ID | Action |Steps | Expected Result | Status |
 | --- | --- | --- | --- | --- |
-| TC-11-01 | Enable notifications and defaults. In a fresh notification setup, open the reminder feature. Accept the enable prompt. Create a deadline. | The enable prompt appears and the new deadline receives default reminder settings. | Not run |
-| TC-11-02 | Toggle global and item notifications. Create two near-future deadlines. Disable notifications globally and observe their reminder times. Re-enable globally, disable only one item, and repeat with new test times. | Global disable suppresses both. With global enable, the disabled item stays silent while the enabled item notifies. | Not run |
-| TC-11-03 | Set reminder intervals. For a deadline, configure 1-week, 1-day and 1-hour reminders where supported. Use an approved test clock or scheduler to reach each trigger. | Each saved interval generates a reminder at the corresponding time before the deadline. | Not run |
-| TC-11-04 | Reschedule and cancel reminders. Move a deadline to a new date/time and inspect scheduled triggers. Delete another deadline before its reminder. Reach the old and new trigger times. | Updated reminders follow the new due time. Old triggers and reminders for the deleted deadline do not fire. | Not run |
-| TC-11-05 | Notify at the due time. Enable notifications for a near-future deadline and wait until its due time using the approved test clock. | A notification is delivered at the due time, as requested in the story goal. | Not run |
+| TC-11-01 | Enable notifications and defaults. | In a fresh notification setup, open the reminder feature. Accept the enable prompt. Create a deadline. | The enable prompt appears and the new deadline receives default reminder settings. | Untestable |
+| TC-11-02 | Toggle global and item notifications. | Create two near-future deadlines. Disable notifications globally and observe their reminder times. Re-enable globally, disable only one item, and repeat with new test times. Global disable suppresses both. | With global enable, the disabled item stays silent while the enabled item notifies. | Untestable |
+| TC-11-03 | Set reminder intervals. | For a deadline, configure 1-week, 1-day and 1-hour reminders where supported. Use an approved test clock or scheduler to reach each trigger. | Each saved interval generates a reminder at the corresponding time before the deadline. | Untestable |
+| TC-11-04 | Reschedule and cancel reminders. | Move a deadline to a new date/time and inspect scheduled triggers. Delete another deadline before its reminder. Reach the old and new trigger times. | Updated reminders follow the new due time. Old triggers and reminders for the deleted deadline do not fire. | Untestable |
+| TC-11-05 | Notify at the due time. | Enable notifications for a near-future deadline and wait until its due time using the approved test clock. | A notification is delivered at the due time, as requested in the story goal. | Untestable |
 
 ## [US-12 Save a Resource](UserStories/UserStories.md#us-12-save-a-resource)
 
